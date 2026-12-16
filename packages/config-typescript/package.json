@@ -1,8 +1,19 @@
 {
-  "name": "@packages/typescript",
-  "private": true,
-  "devDependencies": {
+  "name": "@null-it/typescript-config",
+  "version": "0.0.0",
+  "files": [
+    "*.json"
+  ],
+  "dependencies": {
     "@tsconfig/node22": "^22.0.6",
     "@vue/tsconfig": "^0.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/null-it-org/packages.git",
+    "directory": "packages/config-typescript"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

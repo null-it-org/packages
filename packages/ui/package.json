@@ -1,6 +1,5 @@
 {
-  "name": "ui",
-  "private": true,
+  "name": "@null-it/ui",
   "version": "0.0.0",
   "type": "module",
   "files": [
@@ -20,7 +19,9 @@
     "check-types": "vue-tsc -b",
     "test": "vitest run",
     "lint": "eslint . --fix",
-    "format": "prettier --write ."
+    "lint:check": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@iconify/vue": "^5.0.3",
@@ -37,9 +38,9 @@
   "devDependencies": {
     "@chromatic-com/storybook": "^5.6.1",
     "@iconify/types": "^2.0.0",
-    "@packages/eslint": "workspace:*",
-    "@packages/prettier": "workspace:*",
-    "@packages/typescript": "workspace:*",
+    "@null-it/eslint-config": "workspace:*",
+    "@null-it/prettier-config": "workspace:*",
+    "@null-it/typescript-config": "workspace:*",
     "@storybook/addon-a11y": "^10.6.0",
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/addon-vitest": "^10.6.0",
@@ -57,5 +58,16 @@
     "vite": "^8.3.0",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.3.11"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/null-it-org/packages.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "storybook-claude",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "packages/ui",
+        "exec",
+        "storybook",
+        "dev",
+        "-p",
+        "6007",
+        "--host",
+        "127.0.0.1",
+        "--exact-port",
+        "--ci",
+        "--disable-telemetry",
+        "--no-version-updates"
+      ],
+      "port": 6007
+    }
+  ]
+}

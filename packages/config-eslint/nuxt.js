@@ -1,6 +1,6 @@
 import { configureVueProject, defineConfigWithVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
 import pluginVue from "eslint-plugin-vue";
-import baseConfig from "@packages/eslint/base";
+import baseConfig from "./base.js";
 
 configureVueProject({ rootDir: undefined });
 

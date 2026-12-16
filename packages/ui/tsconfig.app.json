@@ -1,5 +1,5 @@
 {
-  "extends": "@packages/typescript/app.json",
+  "extends": "@null-it/typescript-config/app.json",
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]

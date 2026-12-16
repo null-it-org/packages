@@ -1,0 +1,56 @@
+name: Publish package
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: Name of the package to publish
+        required: true
+        type: string
+      browser-tests:
+        description: Whether the package's tests need Playwright's Chromium
+        default: false
+        type: boolean
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        if: inputs.browser-tests
+        run: pnpm --dir packages/ui exec playwright install --with-deps chromium
+
+      - name: Build and check
+        env:
+          NAME: ${{ inputs.name }}
+        run: pnpm exec turbo run build lint:check check-types test --filter="$NAME"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@null-it'
+
+      # A recursive publish skips versions that already exist on the registry
+      - name: Publish
+        env:
+          NAME: ${{ inputs.name }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: |
+          version=$(pnpm --filter="$NAME" exec node -p 'require("./package.json").version')
+          if [ "$version" = "0.0.0" ]; then
+            echo "::error::$NAME is still at 0.0.0. Merge the 'Version packages' PR before creating a release."
+            exit 1
+          fi
+          if [[ "$version" == *-* ]]; then DIST_TAG=next; fi
+          pnpm --recursive --filter="$NAME" publish --no-git-checks --access public --tag "$DIST_TAG"
