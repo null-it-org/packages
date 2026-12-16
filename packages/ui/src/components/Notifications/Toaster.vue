@@ -1,31 +1,31 @@
 <template>
   <Sonner v-bind="props" :class="cn('toaster group', props.class)" :style="{ ...themeStyle, ...props.style }">
     <template #success-icon>
-      <CircleCheckIcon class="size-4" />
+      <Icon class="size-4" data-icon="mdi:check-circle-outline" icon="mdi:check-circle-outline" />
     </template>
     <template #info-icon>
-      <InfoIcon class="size-4" />
+      <Icon class="size-4" data-icon="mdi:information-outline" icon="mdi:information-outline" />
     </template>
     <template #warning-icon>
-      <TriangleAlertIcon class="size-4" />
+      <Icon class="size-4" data-icon="mdi:alert-outline" icon="mdi:alert-outline" />
     </template>
     <template #error-icon>
-      <OctagonXIcon class="size-4" />
+      <Icon class="size-4" data-icon="mdi:alert-octagon-outline" icon="mdi:alert-octagon-outline" />
     </template>
     <template #loading-icon>
       <div>
-        <Loader2Icon class="size-4 animate-spin" />
+        <Icon class="size-4 animate-spin" data-icon="mdi:loading" icon="mdi:loading" />
       </div>
     </template>
     <template #close-icon>
-      <XIcon class="size-4" />
+      <Icon class="size-4" data-icon="mdi:close" icon="mdi:close" />
     </template>
   </Sonner>
 </template>
 
 <script setup lang="ts">
 import { cn } from '@/lib/utils';
-import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon, XIcon } from '@lucide/vue';
+import { Icon } from '@iconify/vue';
 import type { ToasterProps } from 'vue-sonner';
 import { Toaster as Sonner } from 'vue-sonner';
 

@@ -72,16 +72,16 @@ function typeStory(type: 'success' | 'info' | 'warning' | 'error' | 'loading', i
       const item = await trigger(context, message);
       await expect(item).toHaveAttribute('data-type', type);
       await expect(item).toHaveAttribute('data-rich-colors', 'true');
-      await expect(item.querySelector(`svg.lucide-${icon}`)).toBeInTheDocument();
+      await expect(item.querySelector(`svg[data-icon="mdi:${icon}"]`)).toBeInTheDocument();
     },
   };
 }
 
-export const Success = typeStory('success', 'circle-check');
-export const Info = typeStory('info', 'info');
-export const Warning = typeStory('warning', 'triangle-alert');
-export const Error = typeStory('error', 'octagon-x');
-export const Loading = typeStory('loading', 'loader-circle');
+export const Success = typeStory('success', 'check-circle-outline');
+export const Info = typeStory('info', 'information-outline');
+export const Warning = typeStory('warning', 'alert-outline');
+export const Error = typeStory('error', 'alert-octagon-outline');
+export const Loading = typeStory('loading', 'loading');
 
 export const AllTypes: Story = {
   args: { expand: true, visibleToasts: 5 },
@@ -150,7 +150,7 @@ export const CloseButton: Story = {
     const item = await trigger(context, 'Close me');
     const close = within(item).getByRole('button', { name: /close/i });
     await expect(getComputedStyle(close).cursor).toBe('pointer');
-    await expect(close.querySelector('svg.lucide-x')).toBeInTheDocument();
+    await expect(close.querySelector('svg[data-icon="mdi:close"]')).toBeInTheDocument();
 
     await userEvent.click(close);
     await waitFor(() => expect(context.canvas.queryByText('Close me')).not.toBeInTheDocument());
