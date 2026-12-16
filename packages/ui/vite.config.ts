@@ -20,7 +20,10 @@ export default defineConfig({
       cssFileName: 'style',
     },
     rolldownOptions: {
-      external: id => [...Object.keys(pkg.dependencies)].some(dep => id === dep || id.startsWith(`${dep}/`)),
+      external: id =>
+        [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)].some(
+          dep => id === dep || id.startsWith(`${dep}/`),
+        ),
     },
   },
   resolve: {
@@ -44,6 +47,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            // addon-vitest doesn't apply viewports with Vitest 5, and the default is below Tailwind's `sm` breakpoint
+            viewport: { width: 1280, height: 720 },
             provider: playwright({}),
             instances: [
               {

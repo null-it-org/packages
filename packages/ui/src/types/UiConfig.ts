@@ -10,4 +10,6 @@ export type ResolvedLink = {
 
 export type UiConfig = {
   resolveLink: (link: LinkProps) => ResolvedLink;
+  /** Maximum number of breadcrumbs shown; the oldest entries are dropped first */
+  maxBreadCrumbs: number;
 };
