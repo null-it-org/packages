@@ -1,3 +1,4 @@
+export type { CalendarSharedProps, DateRangeValue } from './shared/CalendarSharedProps';
 export { default as FormLabel, type FormLabelProps } from './FormLabel.vue';
 export {
   formFieldIds,

@@ -6,5 +6,5 @@
     }
   },
   "include": ["./src", "vitest.shims.d.ts"],
-  "exclude": ["**/*.stories.*", ".storybook"]
+  "exclude": ["**/*.stories.*", "**/*.spec.ts", ".storybook"]
 }

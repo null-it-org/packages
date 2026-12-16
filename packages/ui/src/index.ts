@@ -6,6 +6,7 @@ import type { UiConfig } from './types/UiConfig';
 export * from './components/Buttons';
 export * from './components/Form';
 export * from './components/Tooltips';
+export { dateToCalendarDate, formatDate, formatDateRange } from './lib/dateTime';
 export type { HttpMethod } from './types/HttpMethod';
 export type { LinkProps } from './types/LinkProps';
 export type { ResolvedLink, UiConfig } from './types/UiConfig';
