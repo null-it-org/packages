@@ -389,9 +389,15 @@ export const PreselectedValueOnLaterPage: Story = {
     await expect(value.value).toBe(70);
     await expect(trigger).toHaveTextContent('70');
 
-    await open(canvas);
+    const input = await open(canvas);
+    // Outlasts the debounce: the raw value must not end up as the search term
+    await wait(400);
+    await expect(input).toHaveValue('');
+    await expect(calls).toHaveLength(1);
+
     await option('Product 1');
     await scrollToBottom();
+    await expect((await request(1)).url.searchParams.get('page')).toBe('2');
     await waitFor(() => expect(value.value).toEqual({ id: 70, name: 'Product 70' }));
     await expect(trigger).toHaveTextContent('Product 70');
   },
