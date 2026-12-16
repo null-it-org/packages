@@ -29,3 +29,5 @@ export const SubmitButton = createButton(
   { type: 'submit', icon: 'mdi:content-save-outline', variant: 'positive' },
   'Submit',
 );
+
+export { default as DropdownButton, type DropdownButtonOption, type DropdownButtonProps } from './DropdownButton.vue';

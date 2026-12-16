@@ -29,6 +29,20 @@ app.use(ui, {
 - Passing `href` renders a link. A disabled link is rendered without an `href`.
 - Icon-only buttons need an accessible name (`aria-label`). The preset buttons provide one by default.
 
+## DropdownButton
+
+A `BaseButton` that opens a menu of `options`. An option calls its `onClick` when selected, and is rendered through `resolveLink` when it has an `href`.
+
+```vue
+<DropdownButton
+  label="Actions"
+  :options="[
+    { label: 'Edit', icon: 'mdi:pencil-outline', href: '/edit' },
+    { label: 'Delete', icon: 'mdi:trash-can-outline', variant: 'destructive', onClick: remove },
+  ]"
+/>
+```
+
 ## Scripts
 
 - `pnpm dev`: Storybook
