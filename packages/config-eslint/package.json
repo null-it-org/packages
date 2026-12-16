@@ -1,8 +1,7 @@
 {
-  "name": "@packages/eslint",
+  "name": "@null-it-org/eslint-config",
   "version": "0.0.0",
   "type": "module",
-  "private": true,
   "exports": {
     "./base": "./base.js",
     "./package": "./package.js",
@@ -11,11 +10,27 @@
     "./vite": "./vite.js"
   },
   "devDependencies": {
+    "eslint": "10.9.1"
+  },
+  "files": [
+    "*.js"
+  ],
+  "dependencies": {
     "@eslint/js": "10.0.1",
     "@vitest/eslint-plugin": "^1.6.27",
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/eslint-config-typescript": "^14.9.0",
-    "eslint": "10.9.1",
     "eslint-plugin-vue": "^10.11.1"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/null-it-org/packages.git",
+    "directory": "packages/config-eslint"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

@@ -3,20 +3,12 @@ name: Publish package
 on:
   workflow_call:
     inputs:
-      directory:
-        description: Path of the package within the repository
-        required: true
-        type: string
       name:
-        description: Package name without the scope
+        description: Name of the package to publish
         required: true
         type: string
-      build:
-        description: Whether the package has to be built before publishing
-        default: false
-        type: boolean
-      promote-dev-dependencies:
-        description: Publish devDependencies as dependencies (eslint becomes a peer dependency)
+      browser-tests:
+        description: Whether the package's tests need Playwright's Chromium
         default: false
         type: boolean
 
@@ -33,28 +25,32 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - name: Build
-        if: inputs.build
-        working-directory: ${{ inputs.directory }}
-        run: pnpm run build
+      - name: Install Chromium
+        if: inputs.browser-tests
+        run: pnpm --dir packages/ui exec playwright install --with-deps chromium
+
+      - name: Build and check
+        env:
+          NAME: ${{ inputs.name }}
+        run: pnpm exec turbo run build lint:check check-types test --filter="$NAME"
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           registry-url: https://npm.pkg.github.com
-          scope: '@${{ github.repository_owner }}'
+          scope: '@null-it-org'
 
-      - name: Prepare package.json
-        env:
-          DIRECTORY: ${{ inputs.directory }}
-          NAME: '@${{ github.repository_owner }}/${{ inputs.name }}'
-          TAG: ${{ github.event.release.tag_name }}
-          FLAG: ${{ inputs.promote-dev-dependencies && '--promote-dev-dependencies' || '' }}
-        run: node .github/scripts/prepare-package.mjs "$DIRECTORY" "$NAME" "$TAG" "$GITHUB_REPOSITORY" $FLAG
-
+      # A recursive publish skips versions that already exist on the registry
       - name: Publish
-        working-directory: ${{ inputs.directory }}
         env:
+          NAME: ${{ inputs.name }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DIST_TAG: ${{ (github.event.release.prerelease || contains(github.event.release.tag_name, '-')) && 'next' || 'latest' }}
-        run: npm publish --ignore-scripts --tag "$DIST_TAG"
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: |
+          version=$(pnpm --filter="$NAME" exec node -p 'require("./package.json").version')
+          if [ "$version" = "0.0.0" ]; then
+            echo "::error::$NAME is still at 0.0.0. Merge the 'Version packages' PR before creating a release."
+            exit 1
+          fi
+          if [[ "$version" == *-* ]]; then DIST_TAG=next; fi
+          pnpm --recursive --filter="$NAME" publish --no-git-checks --access public --tag "$DIST_TAG"

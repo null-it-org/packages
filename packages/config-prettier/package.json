@@ -1,12 +1,23 @@
 {
-  "name": "@packages/prettier",
+  "name": "@null-it-org/prettier-config",
+  "version": "0.0.0",
   "type": "module",
-  "private": true,
   "exports": {
     "./base": "./prettier.config.js"
   },
   "dependencies": {
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1"
+  },
+  "files": [
+    "prettier.config.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/null-it-org/packages.git",
+    "directory": "packages/config-prettier"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

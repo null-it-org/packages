@@ -11,6 +11,4 @@ jobs:
       packages: write
     uses: ./.github/workflows/publish-package.yml
     with:
-      directory: packages/config-prettier
-      name: prettier-config
-      build: false
+      name: '@null-it-org/prettier-config'

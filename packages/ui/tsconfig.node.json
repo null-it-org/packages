@@ -1,5 +1,5 @@
 {
-  "extends": "@packages/typescript/node.json",
+  "extends": "@null-it-org/typescript-config/node.json",
   "include": [
     "vite.config.*",
     "vitest.config.*",
