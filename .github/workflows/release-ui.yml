@@ -11,5 +11,5 @@ jobs:
       packages: write
     uses: ./.github/workflows/publish-package.yml
     with:
-      name: '@null-it-org/ui'
+      name: '@null-it/ui'
       browser-tests: true

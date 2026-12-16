@@ -5,7 +5,7 @@ Vue 3 components built on [shadcn-vue](https://www.shadcn-vue.com).
 ## Usage
 
 ```ts
-import ui from '@null-it-org/ui';
+import ui from '@null-it/ui';
 import 'ui/style.css';
 
 app.use(ui);

@@ -1,5 +1,5 @@
 {
-  "extends": "@null-it-org/typescript-config/storybook.json",
+  "extends": "@null-it/typescript-config/storybook.json",
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]

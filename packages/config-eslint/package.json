@@ -1,5 +1,5 @@
 {
-  "name": "@null-it-org/eslint-config",
+  "name": "@null-it/eslint-config",
   "version": "0.0.0",
   "type": "module",
   "exports": {

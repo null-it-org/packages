@@ -100,13 +100,13 @@ importers:
       '@iconify/types':
         specifier: ^2.0.0
         version: 2.0.0
-      '@null-it-org/eslint-config':
+      '@null-it/eslint-config':
         specifier: workspace:*
         version: link:../config-eslint
-      '@null-it-org/prettier-config':
+      '@null-it/prettier-config':
         specifier: workspace:*
         version: link:../config-prettier
-      '@null-it-org/typescript-config':
+      '@null-it/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
       '@storybook/addon-a11y':

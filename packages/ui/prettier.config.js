@@ -1,4 +1,4 @@
-import baseConfig from '@null-it-org/prettier-config/base';
+import baseConfig from '@null-it/prettier-config/base';
 
 export default {
   ...baseConfig,
