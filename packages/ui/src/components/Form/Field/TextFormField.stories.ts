@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expectData, expectErrorRouting, form, renderField, type FieldArgs } from '../../../../.storybook/formHarness';
 import TextFormField from './TextFormField.vue';
 import { expect, userEvent, waitFor } from 'storybook/test';
+import { ref } from 'vue';
 
 const meta: Meta<FieldArgs> = {
   title: 'Components/Form/Field/TextFormField',
@@ -140,5 +141,27 @@ export const WithButton: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Clear SKU' }));
     await expectData('sku', '');
     await waitFor(() => expect(canvas.getByRole('textbox')).toHaveValue(''));
+  },
+};
+
+const disabled = ref(false);
+
+/** Regression: the props of a field were copied once, so later changes never reached the input */
+export const PropsChangeAfterMount: Story = {
+  render: args =>
+    renderField({
+      components: { TextFormField },
+      setup: () => ({ args, disabled }),
+      template: '<TextFormField v-bind="args.field" :disabled="disabled" />',
+    })(args),
+  beforeEach: () => {
+    disabled.value = false;
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox');
+    await expect(input).toBeEnabled();
+
+    disabled.value = true;
+    await waitFor(() => expect(input).toBeDisabled());
   },
 };
