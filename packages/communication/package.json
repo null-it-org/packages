@@ -1,0 +1,53 @@
+{
+  "name": "@null-it/communication",
+  "version": "0.0.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vue-tsc -b && vite build && vue-tsc -p tsconfig.app.json --noEmit false --emitDeclarationOnly --declarationDir dist/types --rootDir src",
+    "check-types": "vue-tsc -b",
+    "test": "vitest run",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@vueuse/core": "^13.9.0",
+    "vue": "^3.5.42"
+  },
+  "devDependencies": {
+    "@null-it/eslint-config": "workspace:*",
+    "@null-it/prettier-config": "workspace:*",
+    "@null-it/typescript-config": "workspace:*",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^24.13.3",
+    "@vue/tsconfig": "^0.9.1",
+    "eslint": "10.9.1",
+    "jsdom": "^26.1.0",
+    "prettier": "3.9.6",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.11"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/null-it-org/packages.git",
+    "directory": "packages/communication"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
