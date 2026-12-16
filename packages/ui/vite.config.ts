@@ -28,7 +28,7 @@ export default defineConfig({
   },
   optimizeDeps: {
     // Discovered late otherwise, which reloads the story tests halfway through
-    include: ['@inertiajs/vue3', 'laravel-precognition-vue-inertia'],
+    include: ['@inertiajs/vue3', '@tanstack/vue-table', 'laravel-precognition-vue-inertia'],
   },
   resolve: {
     alias: {
@@ -59,6 +59,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            // addon-vitest doesn't apply viewports with Vitest 5, and the default is below Tailwind's `sm` breakpoint
+            viewport: { width: 1280, height: 720 },
             provider: playwright({}),
             instances: [
               {

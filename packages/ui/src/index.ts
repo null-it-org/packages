@@ -7,6 +7,7 @@ export * from './components/Buttons';
 export * from './components/Display';
 export * from './components/Form';
 export * from './components/Layout';
+export * from './components/Table';
 export * from './components/Tooltips';
 export { dateToCalendarDate, formatDate, formatDateRange } from './lib/dateTime';
 export { enumToOptions, enumToTranslatedOptions, type EnumOption } from './lib/enumToOptions';
