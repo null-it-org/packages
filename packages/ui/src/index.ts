@@ -4,6 +4,7 @@ import './style.css';
 import type { UiConfig } from './types/UiConfig';
 
 export * from './components/Buttons';
+export * from './components/Images';
 export * from './components/Display';
 export * from './components/Layout';
 export type { HttpMethod } from './types/HttpMethod';
