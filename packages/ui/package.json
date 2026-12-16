@@ -27,6 +27,7 @@
     "@iconify/vue": "^5.0.3",
     "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.48.0",
+    "@null-it/communication": "workspace:*",
     "@tailwindcss/vite": "^4.3.3",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
