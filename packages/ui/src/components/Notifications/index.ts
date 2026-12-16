@@ -1,2 +1,2 @@
 export { toast, type ExternalToast, type ToasterProps } from 'vue-sonner';
-export { Toaster } from '../ui/sonner';
+export { default as Toaster } from './Toaster.vue';
