@@ -1,5 +1,37 @@
-# Vue 3 + TypeScript + Vite
+# ui
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Vue 3 components built on [shadcn-vue](https://www.shadcn-vue.com).
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Usage
+
+```ts
+import ui from 'ui';
+import 'ui/style.css';
+
+app.use(ui);
+```
+
+Link buttons render a plain `<a>` by default. To use a router link, pass `resolveLink`:
+
+```ts
+import { RouterLink } from 'vue-router';
+
+app.use(ui, {
+  resolveLink: ({ href }) => ({ as: RouterLink, attrs: { to: href } }),
+});
+```
+
+## Buttons
+
+`BaseButton`, `DeleteButton`, `SubmitButton` and `SyncButton`.
+
+- `type` defaults to `button`; `SubmitButton` uses `submit`.
+- Passing `href` renders a link. A disabled link is rendered without an `href`.
+- Icon-only buttons need an accessible name (`aria-label`). The preset buttons provide one by default.
+
+## Scripts
+
+- `pnpm dev`: Storybook
+- `pnpm build`: library build in `dist/`
+- `pnpm test`: story tests in headless Chromium
+- `pnpm check-types`, `pnpm lint`
