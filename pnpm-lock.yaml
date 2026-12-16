@@ -93,6 +93,9 @@ importers:
       vue:
         specifier: ^3.5.42
         version: 3.5.43(typescript@6.0.3)
+      vue-sonner:
+        specifier: ^2.1.0
+        version: 2.1.0
     devDependencies:
       '@chromatic-com/storybook':
         specifier: ^5.6.1
@@ -3834,6 +3837,20 @@ packages:
       typescript:
         optional: true
 
+  vue-sonner@2.1.0:
+    resolution: {integrity: sha512-zGIi3tacP8XUFuhBCyUFjDGTFwn/RG7IYV640Fe6f0W8UrnqlZK8lh0zA1hWOBqyi6iGu7WSvE2xSA0nLRdCAg==}
+    peerDependencies:
+      '@nuxt/kit': ^4.0.3 || ^5.0.0-0
+      '@nuxt/schema': ^4.0.3 || ^5.0.0-0
+      nuxt: ^4.0.3 || ^5.0.0-0
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
+      '@nuxt/schema':
+        optional: true
+      nuxt:
+        optional: true
+
   vue-tsc@3.3.11:
     resolution: {integrity: sha512-gOb0B9rtU2+f1dszwPqSH5kAieIF9ReeLhD3kSRNHv5WZZUQz/JdVXW0RTdqhNTMlQkqKzrTTviqKr/4FYZraQ==}
     hasBin: true
@@ -7501,6 +7518,8 @@ snapshots:
       esbuild: 0.28.2
       rolldown: 1.2.11
       typescript: 5.9.3
+
+  vue-sonner@2.1.0: {}
 
   vue-tsc@3.3.11(typescript@6.0.3):
     dependencies:
