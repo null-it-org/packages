@@ -1,0 +1,60 @@
+name: Publish package
+
+on:
+  workflow_call:
+    inputs:
+      directory:
+        description: Path of the package within the repository
+        required: true
+        type: string
+      name:
+        description: Package name without the scope
+        required: true
+        type: string
+      build:
+        description: Whether the package has to be built before publishing
+        default: false
+        type: boolean
+      promote-dev-dependencies:
+        description: Publish devDependencies as dependencies (eslint becomes a peer dependency)
+        default: false
+        type: boolean
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        if: inputs.build
+        working-directory: ${{ inputs.directory }}
+        run: pnpm run build
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@${{ github.repository_owner }}'
+
+      - name: Prepare package.json
+        env:
+          DIRECTORY: ${{ inputs.directory }}
+          NAME: '@${{ github.repository_owner }}/${{ inputs.name }}'
+          TAG: ${{ github.event.release.tag_name }}
+          FLAG: ${{ inputs.promote-dev-dependencies && '--promote-dev-dependencies' || '' }}
+        run: node .github/scripts/prepare-package.mjs "$DIRECTORY" "$NAME" "$TAG" "$GITHUB_REPOSITORY" $FLAG
+
+      - name: Publish
+        working-directory: ${{ inputs.directory }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIST_TAG: ${{ (github.event.release.prerelease || contains(github.event.release.tag_name, '-')) && 'next' || 'latest' }}
+        run: npm publish --ignore-scripts --tag "$DIST_TAG"

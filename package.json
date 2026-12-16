@@ -5,8 +5,11 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
+    "lint:check": "turbo run lint:check",
     "format": "turbo run format format:root",
+    "format:check": "turbo run format:check format:check:root",
     "format:root": "prettier --write \"*.md\" --ignore-path .gitignore",
+    "format:check:root": "prettier --check \"*.md\" --ignore-path .gitignore",
     "check-types": "turbo run check-types",
     "test": "turbo run test"
   },

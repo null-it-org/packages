@@ -21,3 +21,14 @@ pnpm lint
 pnpm check-types
 pnpm test         # needs Playwright's Chromium: pnpm --filter ui exec playwright install chromium
 ```
+
+## Releasing
+
+Publishing a GitHub release with a semver tag (e.g. `v1.2.3`) publishes every package to GitHub Packages with that version. Each package has its own `release-*.yml` workflow. Prereleases get the `next` dist-tag.
+
+| Package                      | Published as                     |
+| ---------------------------- | -------------------------------- |
+| `packages/ui`                | `@null-it-org/ui`                |
+| `packages/config-eslint`     | `@null-it-org/eslint-config`     |
+| `packages/config-prettier`   | `@null-it-org/prettier-config`   |
+| `packages/config-typescript` | `@null-it-org/typescript-config` |
