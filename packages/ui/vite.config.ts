@@ -7,10 +7,22 @@ import { defineConfig } from 'vite';
 import path from 'node:path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
+import pkg from './package.json' with { type: 'json' };
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   plugins: [vue(), tailwindcss()],
+  build: {
+    lib: {
+      entry: path.resolve(import.meta.dirname, './src/index.ts'),
+      formats: ['es'],
+      fileName: 'index',
+      cssFileName: 'style',
+    },
+    rolldownOptions: {
+      external: id => [...Object.keys(pkg.dependencies)].some(dep => id === dep || id.startsWith(`${dep}/`)),
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

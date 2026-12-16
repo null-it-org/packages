@@ -1,46 +1,91 @@
 <template>
-  <Button v-bind="props" :as="href?.length ? uiConfig.renderLink(props) : 'button'" :size="sizeProp" data-testid="base-button">
+  <Button
+    :as="link?.as ?? 'button'"
+    :class="[props.class, isDisabledLink && 'pointer-events-none opacity-50']"
+    :size="resolveSize(!!$slots.default)"
+    :variant="variant"
+    v-bind="elementAttrs"
+    data-testid="base-button"
+    @click.capture="onClickCapture"
+  >
     <Icon v-if="iconProps" class="icon" v-bind="iconProps" data-testid="base-button-icon" />
-    <slot data-testid="base-button-content" />
+    <slot />
   </Button>
 </template>
 
 <script setup lang="ts">
-import { inject, useSlots, type HTMLAttributes } from 'vue';
+import { defaultUiConfig } from '../../lib/uiConfig';
+import type { LinkProps } from '../../types/LinkProps';
+import type { UiConfig } from '../../types/UiConfig';
+import { Icon, type IconifyIconProps } from '@iconify/vue';
+import { computed, inject, onMounted, useAttrs, useSlots, type HTMLAttributes } from 'vue';
 import type { ButtonVariants } from '../ui/button';
 import Button from '../ui/button/Button.vue';
-import type { LinkProps } from '@/types/LinkProps';
-import { Icon, type IconifyIconProps } from '@iconify/vue';
-import type { UiConfig } from '@/types/UiConfig';
 
-const uiConfig: UiConfig = inject('uiConfig')!;
+const uiConfig = inject<UiConfig>('uiConfig', defaultUiConfig);
 
 export type BaseButtonProps = {
   variant?: ButtonVariants['variant'];
   size?: ButtonVariants['size'];
   class?: HTMLAttributes['class'];
   icon?: string | IconifyIconProps;
-  type?: HTMLButtonElement['type'];
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
 } & Partial<LinkProps>;
 
 const props = withDefaults(defineProps<BaseButtonProps>(), {
   variant: 'default',
   size: 'default',
+  type: 'button',
+  download: undefined,
 });
 
-let iconProps: IconifyIconProps | undefined = undefined;
-let sizeProp: ButtonVariants['size'] = props.size;
+const isDisabledLink = computed(() => !!props.href && props.disabled);
 
-if (props.icon) {
-  iconProps = typeof props.icon === 'object' ? props.icon : { icon: props.icon };
+const link = computed(() => {
+  if (!props.href) {
+    return undefined;
+  }
+
+  // Without an href the anchor can't be followed or focused
+  if (props.disabled) {
+    return { as: 'a', attrs: { 'role': 'link', 'aria-disabled': true } };
+  }
+
+  const { href, method, target, download } = props;
+  return uiConfig.resolveLink({ href, method, target, download });
+});
+
+const elementAttrs = computed(() => link.value?.attrs ?? { type: props.type, disabled: props.disabled });
+
+const iconProps = computed<IconifyIconProps | undefined>(() =>
+  !props.icon ? undefined : typeof props.icon === 'string' ? { icon: props.icon } : props.icon,
+);
+
+// A function rather than a computed, because slot presence is not a reactive dependency
+function resolveSize(hasContent: boolean): ButtonVariants['size'] {
+  const size = props.size ?? 'default';
 
   // If there is nothing in the default slot and we have an icon, button becomes square for icon
-  if (!useSlots().default) {
-    if (!sizeProp || sizeProp === 'default' || sizeProp.startsWith('icon')) {
-      sizeProp = 'icon';
-    } else {
-      sizeProp = `icon-${sizeProp}` as ButtonVariants['size'];
-    }
+  if (!props.icon || hasContent || size.startsWith('icon')) {
+    return size;
+  }
+
+  return size === 'default' ? 'icon' : (`icon-${size}` as ButtonVariants['size']);
+}
+
+function onClickCapture(event: MouseEvent): void {
+  if (isDisabledLink.value) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
   }
 }
+
+const attrs = useAttrs();
+const slots = useSlots();
+onMounted(() => {
+  if (props.icon && !slots.default && !attrs['aria-label'] && !attrs['aria-labelledby'] && !attrs.title) {
+    console.warn('[ui] Icon-only buttons need an accessible name. Pass `aria-label`, `aria-labelledby` or `title`.');
+  }
+});
 </script>

@@ -1,11 +1,10 @@
 import { setup, type Preview } from '@storybook/vue3-vite';
 import '@/style.css';
 import UiComponents from '@';
-import type { UiConfig } from '@/types/UiConfig';
 import { INITIAL_VIEWPORTS } from 'storybook/viewport';
 
 setup(app => {
-  app.use(UiComponents, {} as UiConfig);
+  app.use(UiComponents);
 });
 
 const preview: Preview = {

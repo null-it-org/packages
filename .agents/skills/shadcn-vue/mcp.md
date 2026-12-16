@@ -16,13 +16,13 @@ npx shadcn-vue@latest mcp init --client claude    # claude | cursor | vscode | c
 
 Editor config files:
 
-| Editor | Config file |
-|--------|------------|
-| Claude Code | `.mcp.json` |
-| Cursor | `.cursor/mcp.json` |
-| VS Code | `.vscode/mcp.json` |
-| OpenCode | `opencode.json` |
-| Codex | `~/.codex/config.toml` (manual) |
+| Editor      | Config file                     |
+| ----------- | ------------------------------- |
+| Claude Code | `.mcp.json`                     |
+| Cursor      | `.cursor/mcp.json`              |
+| VS Code     | `.vscode/mcp.json`              |
+| OpenCode    | `opencode.json`                 |
+| Codex       | `~/.codex/config.toml` (manual) |
 
 ---
 
@@ -84,14 +84,14 @@ Registries listed in the [registry directory](https://shadcn-vue.com/docs/direct
 
 ```json
 {
-  "registries": {
-    "@acme": "https://acme.com/r/{name}.json",
-    "@private": {
-      "url": "https://private.com/r/{name}.json",
-      "headers": { "Authorization": "Bearer ${MY_TOKEN}" },
-      "params": { "version": "latest" }
+    "registries": {
+        "@acme": "https://acme.com/r/{name}.json",
+        "@private": {
+            "url": "https://private.com/r/{name}.json",
+            "headers": { "Authorization": "Bearer ${MY_TOKEN}" },
+            "params": { "version": "latest" }
+        }
     }
-  }
 }
 ```
 

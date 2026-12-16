@@ -16,6 +16,7 @@ export default defineConfig(
             "bootstrap/ssr",
             "tailwind.config.js",
             "resources/js/components/ui/*",
+            "src/components/ui/**",
             "resources/js/types/models.d.ts",
             "eslint.config.js",
             "prettier.config.js",

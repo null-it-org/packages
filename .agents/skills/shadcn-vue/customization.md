@@ -27,22 +27,22 @@ Components reference semantic CSS variable tokens. Change the variables to chang
 
 Most colors follow the `name` / `name-foreground` convention. The base variable is for backgrounds, `-foreground` is for text/icons on that background.
 
-| Variable                                 | Purpose                                          |
-| ---------------------------------------- | ------------------------------------------------ |
-| `--background` / `--foreground`          | Page background and default text                 |
-| `--card` / `--card-foreground`           | Card surfaces                                    |
-| `--popover` / `--popover-foreground`     | Popover, DropdownMenu and other floating surfaces |
-| `--primary` / `--primary-foreground`     | Primary buttons and actions                      |
-| `--secondary` / `--secondary-foreground` | Secondary actions                                |
-| `--muted` / `--muted-foreground`         | Muted/disabled states                            |
-| `--accent` / `--accent-foreground`       | Hover and accent states                          |
+| Variable                                 | Purpose                                                                  |
+| ---------------------------------------- | ------------------------------------------------------------------------ |
+| `--background` / `--foreground`          | Page background and default text                                         |
+| `--card` / `--card-foreground`           | Card surfaces                                                            |
+| `--popover` / `--popover-foreground`     | Popover, DropdownMenu and other floating surfaces                        |
+| `--primary` / `--primary-foreground`     | Primary buttons and actions                                              |
+| `--secondary` / `--secondary-foreground` | Secondary actions                                                        |
+| `--muted` / `--muted-foreground`         | Muted/disabled states                                                    |
+| `--accent` / `--accent-foreground`       | Hover and accent states                                                  |
 | `--destructive`                          | Error and destructive actions (no foreground pair in Tailwind v4 themes) |
-| `--border`                               | Default border color                             |
-| `--input`                                | Form input borders                               |
-| `--ring`                                 | Focus ring color                                 |
-| `--chart-1` through `--chart-5`          | Chart/data visualization                         |
-| `--sidebar-*`                            | Sidebar-specific colors                          |
-| `--radius`                               | Base radius (see [Border Radius](#border-radius)) |
+| `--border`                               | Default border color                                                     |
+| `--input`                                | Form input borders                                                       |
+| `--ring`                                 | Focus ring color                                                         |
+| `--chart-1` through `--chart-5`          | Chart/data visualization                                                 |
+| `--sidebar-*`                            | Sidebar-specific colors                                                  |
+| `--radius`                               | Base radius (see [Border Radius](#border-radius))                        |
 
 Don't reference tokens that aren't in the project's CSS file (e.g. `--surface`, `--warning`) — add them first (see below).
 
@@ -96,20 +96,20 @@ Add variables to the file at `tailwindCssFile` from `npx shadcn-vue@latest info`
 ```css
 /* 1. Define in the global CSS file. */
 :root {
-  --warning: oklch(0.84 0.16 84);
-  --warning-foreground: oklch(0.28 0.07 46);
+    --warning: oklch(0.84 0.16 84);
+    --warning-foreground: oklch(0.28 0.07 46);
 }
 .dark {
-  --warning: oklch(0.41 0.11 46);
-  --warning-foreground: oklch(0.99 0.02 95);
+    --warning: oklch(0.41 0.11 46);
+    --warning-foreground: oklch(0.99 0.02 95);
 }
 ```
 
 ```css
 /* 2a. Register with Tailwind v4 (@theme inline). */
 @theme inline {
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
 }
 ```
 
@@ -118,29 +118,29 @@ When `tailwindVersion` is `"v3"` (check via `npx shadcn-vue@latest info`), defin
 ```css
 /* 1b. Tailwind v3: HSL channels, no color function. */
 :root {
-  --warning: 38 92% 50%;
-  --warning-foreground: 48 96% 89%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 48 96% 89%;
 }
 .dark {
-  --warning: 48 96% 89%;
-  --warning-foreground: 38 92% 50%;
+    --warning: 48 96% 89%;
+    --warning-foreground: 38 92% 50%;
 }
 ```
 
 ```js
 // 2b. Register with Tailwind v3 (tailwind.config.js).
 module.exports = {
-  theme: {
-    extend: {
-      colors: {
-        warning: {
-          DEFAULT: "hsl(var(--warning))",
-          foreground: "hsl(var(--warning-foreground))",
+    theme: {
+        extend: {
+            colors: {
+                warning: {
+                    DEFAULT: "hsl(var(--warning))",
+                    foreground: "hsl(var(--warning-foreground))",
+                },
+            },
         },
-      },
     },
-  },
-}
+};
 ```
 
 ```html
@@ -156,13 +156,13 @@ module.exports = {
 
 ```css
 @theme inline {
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
 }
 ```
 
@@ -177,9 +177,7 @@ Prefer these approaches in order:
 ### 1. Built-in variants
 
 ```html
-<Button variant="outline" size="sm">
-  Click
-</Button>
+<button variant="outline" size="sm">Click</button>
 ```
 
 ### 2. Tailwind classes via `class`

@@ -1,6 +1,13 @@
-import type { LinkProps } from "@/types/LinkProps";
-import type { VNode } from "vue";
+import type { Component } from 'vue';
+import type { LinkProps } from './LinkProps';
+
+export type ResolvedLink = {
+  /** Tag name or component to render, e.g. `'a'`, `RouterLink` or Inertia's `Link` */
+  as: string | Component;
+  /** Attributes or props passed to `as` */
+  attrs: Record<string, unknown>;
+};
 
 export type UiConfig = {
-  renderLink: (link: Partial<LinkProps>) => VNode
+  resolveLink: (link: LinkProps) => ResolvedLink;
 };

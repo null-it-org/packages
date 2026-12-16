@@ -1,37 +1,31 @@
-import { h } from 'vue';
+import { h, type FunctionalComponent } from 'vue';
 import type { BaseButtonProps } from './BaseButton.vue';
 import BaseButton from './BaseButton.vue';
 
 export { default as BaseButton, type BaseButtonProps } from './BaseButton.vue';
 
 type DefaultButtonType = Pick<BaseButtonProps, 'icon' | 'variant' | 'type'>;
-const defaultButtons: Record<string, DefaultButtonType> = {
-  DeleteButton: {
-    icon: 'mdi:trash-can-outline',
-    variant: 'destructive',
-  },
-  SyncButton: {
-    icon: 'mdi:sync',
-    variant: 'default',
-  },
-  SubmitButton: {
-    type: 'submit',
-    icon: 'mdi:content-save-outline',
-    variant: 'positive'
-  },
-};
 
-type Context = { attrs: Record<string, unknown>; slots: Array<unknown> };
-function createButton(props: BaseButtonProps, context: Context, button: DefaultButtonType) {
-  // @ts-expect-error Props aren't analyzed properly by ts
-  return h(BaseButton, { ...props, ...button, ...context.attrs }, context.slots);
+function createButton(defaults: DefaultButtonType, label: string): FunctionalComponent<BaseButtonProps> {
+  return (props, { attrs, slots }) =>
+    h(
+      BaseButton,
+      {
+        // Without content the button is icon-only, so it needs an accessible name
+        ...(slots.default ? {} : { 'aria-label': label }),
+        ...props,
+        ...defaults,
+        ...attrs,
+      },
+      slots,
+    );
 }
 
-export const DeleteButton = (props: BaseButtonProps, context: Context) =>
-  createButton(props, context, defaultButtons.DeleteButton);
+export const DeleteButton = createButton({ icon: 'mdi:trash-can-outline', variant: 'destructive' }, 'Delete');
 
-export const SyncButton = (props: BaseButtonProps, context: Context) =>
-  createButton(props, context, defaultButtons.SyncButton);
+export const SyncButton = createButton({ icon: 'mdi:sync', variant: 'default' }, 'Sync');
 
-export const SubmitButton = (props: BaseButtonProps, context: Context) =>
-  createButton(props, context, defaultButtons.SubmitButton);
+export const SubmitButton = createButton(
+  { type: 'submit', icon: 'mdi:content-save-outline', variant: 'positive' },
+  'Submit',
+);

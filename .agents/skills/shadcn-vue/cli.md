@@ -26,26 +26,26 @@ Initializes shadcn-vue in an existing project, or creates a new project when the
 
 Whether a new project is scaffolded depends only on the directory: `--cwd` (or the current directory) without a `package.json` → new project from `--template`; otherwise → initialize the existing project. `--name` only names the new project (default `my-vue-app`) and skips the name prompt. The `nuxt` template scaffolds Nuxt 4.
 
-| Flag                             | Short | Description                                                                 | Default   |
-| -------------------------------- | ----- | --------------------------------------------------------------------------- | --------- |
-| `--template <template>`          | `-t`  | Template for a new project (nuxt, vite, astro, laravel)                     | —         |
-| `--preset [name]`                | `-p`  | Preset configuration (named, code, or URL)                                  | —         |
-| `--base <base>`                  |       | Component library base (`reka` is the only one)                             | `reka`    |
-| `--style <style>`                |       | Visual style (vega, nova, maia, lyra, mira, luma, sera)                     | —         |
-| `--icon-library <library>`       |       | Icon library (lucide, tabler, hugeicons, phosphor, remixicon)               | `lucide`  |
-| `--font <font>`                  |       | Font (e.g. inter, geist-sans, figtree, jetbrains-mono)                      | —         |
-| `--base-color <color>`           | `-b`  | Base color (neutral, stone, zinc, mauve, olive, mist, taupe)                | `neutral` |
-| `--yes`                          | `-y`  | Skip confirmation prompt                                                    | `true`    |
-| `--defaults`                     | `-d`  | Use defaults (`--template=nuxt --preset=nova --base=reka`)                  | `false`   |
-| `--force`                        | `-f`  | Force overwrite existing configuration                                      | `false`   |
-| `--cwd <cwd>`                    | `-c`  | Working directory                                                           | current   |
-| `--name <name>`                  | `-n`  | Name for the new project                                                    | —         |
-| `--silent`                       | `-s`  | Mute output                                                                 | `false`   |
-| `--src-dir` / `--no-src-dir`     |       | Use a `src/` directory when creating a new project                          | `false`   |
-| `--css-variables` / `--no-css-variables` |  | Use CSS variables for theming                                          | `true`    |
-| `--no-base-style`                |       | Don't install the base shadcn style                                         | —         |
-| `--rtl` / `--no-rtl`             |       | Enable / disable RTL support                                                | —         |
-| `--pointer` / `--no-pointer`     |       | Enable / disable pointer cursor on buttons                                  | —         |
+| Flag                                     | Short | Description                                                   | Default   |
+| ---------------------------------------- | ----- | ------------------------------------------------------------- | --------- |
+| `--template <template>`                  | `-t`  | Template for a new project (nuxt, vite, astro, laravel)       | —         |
+| `--preset [name]`                        | `-p`  | Preset configuration (named, code, or URL)                    | —         |
+| `--base <base>`                          |       | Component library base (`reka` is the only one)               | `reka`    |
+| `--style <style>`                        |       | Visual style (vega, nova, maia, lyra, mira, luma, sera)       | —         |
+| `--icon-library <library>`               |       | Icon library (lucide, tabler, hugeicons, phosphor, remixicon) | `lucide`  |
+| `--font <font>`                          |       | Font (e.g. inter, geist-sans, figtree, jetbrains-mono)        | —         |
+| `--base-color <color>`                   | `-b`  | Base color (neutral, stone, zinc, mauve, olive, mist, taupe)  | `neutral` |
+| `--yes`                                  | `-y`  | Skip confirmation prompt                                      | `true`    |
+| `--defaults`                             | `-d`  | Use defaults (`--template=nuxt --preset=nova --base=reka`)    | `false`   |
+| `--force`                                | `-f`  | Force overwrite existing configuration                        | `false`   |
+| `--cwd <cwd>`                            | `-c`  | Working directory                                             | current   |
+| `--name <name>`                          | `-n`  | Name for the new project                                      | —         |
+| `--silent`                               | `-s`  | Mute output                                                   | `false`   |
+| `--src-dir` / `--no-src-dir`             |       | Use a `src/` directory when creating a new project            | `false`   |
+| `--css-variables` / `--no-css-variables` |       | Use CSS variables for theming                                 | `true`    |
+| `--no-base-style`                        |       | Don't install the base shadcn style                           | —         |
+| `--rtl` / `--no-rtl`                     |       | Enable / disable RTL support                                  | —         |
+| `--pointer` / `--no-pointer`             |       | Enable / disable pointer cursor on buttons                    | —         |
 
 `init` never re-installs or overwrites existing UI components; use `apply` for that. (`--reinstall` / `--no-reinstall` are accepted but have no effect.)
 
@@ -77,27 +77,27 @@ A preset is required: without one, `apply` exits with an error listing the named
 npx shadcn-vue@latest add [components...] [options]
 ```
 
-| Form                             | Resolves to                                                              |
-| -------------------------------- | ------------------------------------------------------------------------ |
-| `button`                         | an item in the default registry                                          |
-| `@acme/button`                   | an item in a configured or [directory](https://shadcn-vue.com/docs/directory) registry     |
-| `https://acme.com/r/button.json` | a registry item fetched from that URL                                    |
-| `./button.json`                  | a registry item on disk                                                  |
-| `owner/repo/button`              | an item in the root `registry.json` of a public GitHub repository        |
-| `owner/repo/button#v1.0.0`       | the same, pinned to a branch, tag or commit                              |
+| Form                             | Resolves to                                                                            |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
+| `button`                         | an item in the default registry                                                        |
+| `@acme/button`                   | an item in a configured or [directory](https://shadcn-vue.com/docs/directory) registry |
+| `https://acme.com/r/button.json` | a registry item fetched from that URL                                                  |
+| `./button.json`                  | a registry item on disk                                                                |
+| `owner/repo/button`              | an item in the root `registry.json` of a public GitHub repository                      |
+| `owner/repo/button#v1.0.0`       | the same, pinned to a branch, tag or commit                                            |
 
 GitHub items resolve from the default branch unless pinned, and all files come from a single commit. `npx shadcn-vue@latest search owner/repo` lists a repository's items.
 
 Some items (`message`, `bubble`, `attachment`, `marker`, `questionnaire`, `message-scroller`) only exist for Tailwind v4. In a Tailwind v3 project (non-empty `tailwind.config` in `components.json`) the CLI reports that the style does not provide them — don't treat that as a missing registry.
 
-| Flag            | Short | Description                                                                                                          | Default |
-| --------------- | ----- | -------------------------------------------------------------------------------------------------------------------- | ------- |
-| `--yes`         | `-y`  | Skip confirmation prompt                                                                                             | `false` |
-| `--overwrite`   | `-o`  | Overwrite existing files                                                                                             | `false` |
-| `--cwd <cwd>`   | `-c`  | Working directory                                                                                                    | current |
-| `--all`         | `-a`  | Add all available components                                                                                         | `false` |
-| `--path <path>` | `-p`  | Target path for the component                                                                                        | —       |
-| `--silent`      | `-s`  | Mute output                                                                                                          | `false` |
+| Flag            | Short | Description                   | Default |
+| --------------- | ----- | ----------------------------- | ------- |
+| `--yes`         | `-y`  | Skip confirmation prompt      | `false` |
+| `--overwrite`   | `-o`  | Overwrite existing files      | `false` |
+| `--cwd <cwd>`   | `-c`  | Working directory             | current |
+| `--all`         | `-a`  | Add all available components  | `false` |
+| `--path <path>` | `-p`  | Target path for the component | —       |
+| `--silent`      | `-s`  | Mute output                   | `false` |
 
 #### Smart Merge from Upstream
 
@@ -134,11 +134,11 @@ npx shadcn-vue@latest docs <components...> [options]
 
 Outputs the documentation URL for each component. Accepts one or more component names from the default registry. Fetch the URL to get the actual content (usage, examples, API reference).
 
-| Flag            | Short | Description                                      | Default        |
-| --------------- | ----- | ------------------------------------------------ | -------------- |
-| `--base <base>` | `-b`  | Base to resolve links for (`reka`)               | project's base |
-| `--json`        |       | Output as JSON                                   | `false`        |
-| `--cwd <cwd>`   | `-c`  | Working directory                                | current        |
+| Flag            | Short | Description                        | Default        |
+| --------------- | ----- | ---------------------------------- | -------------- |
+| `--base <base>` | `-b`  | Base to resolve links for (`reka`) | project's base |
+| `--json`        |       | Output as JSON                     | `false`        |
+| `--cwd <cwd>`   | `-c`  | Working directory                  | current        |
 
 Example output for `npx shadcn-vue@latest docs input button`:
 
@@ -182,40 +182,40 @@ Displays project info and `components.json` configuration. Run this first to dis
 
 **`project` fields:**
 
-| Field                | Type             | Meaning                                                                                      |
-| -------------------- | ---------------- | -------------------------------------------------------------------------------------------- |
+| Field                | Type             | Meaning                                                                                                     |
+| -------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------- |
 | `framework`          | `object`         | Detected framework; `framework.name` is `vite`, `nuxt3`, `nuxt4`, `astro`, `laravel`, `inertia` or `manual` |
-| `isSrcDir`           | `boolean`        | Whether the project uses a `src/` directory                                                  |
-| `typescript`         | `boolean`        | Whether the project uses TypeScript                                                          |
-| `tailwindVersion`    | `string`         | `"v3"` or `"v4"`                                                                             |
-| `tailwindConfigFile` | `string \| null` | Path to the Tailwind config file                                                             |
-| `tailwindCssFile`    | `string \| null` | Path to the global CSS file                                                                  |
-| `aliasPrefix`        | `string \| null` | Import alias prefix (e.g. `@`, `~`)                                                          |
-| `packageManager`     | `string`         | Detected package manager (`npm`, `pnpm`, `yarn`, `bun`)                                      |
+| `isSrcDir`           | `boolean`        | Whether the project uses a `src/` directory                                                                 |
+| `typescript`         | `boolean`        | Whether the project uses TypeScript                                                                         |
+| `tailwindVersion`    | `string`         | `"v3"` or `"v4"`                                                                                            |
+| `tailwindConfigFile` | `string \| null` | Path to the Tailwind config file                                                                            |
+| `tailwindCssFile`    | `string \| null` | Path to the global CSS file                                                                                 |
+| `aliasPrefix`        | `string \| null` | Import alias prefix (e.g. `@`, `~`)                                                                         |
+| `packageManager`     | `string`         | Detected package manager (`npm`, `pnpm`, `yarn`, `bun`)                                                     |
 
 **`config` fields** (resolved `components.json`):
 
-| Field                   | Type      | Meaning                                                                                     |
-| ----------------------- | --------- | ------------------------------------------------------------------------------------------- |
-| `style`                 | `string`  | Registry style: `reka-<style>` (e.g. `reka-nova`, `reka-vega`), or `new-york-v4` / `new-york` |
-| `font` / `fontHeading`  | `string`  | Body and heading font set by the preset                                                     |
-| `typescript`            | `boolean` | TypeScript flag                                                                             |
-| `tailwind.config`       | `string`  | Tailwind config path (empty for Tailwind v4)                                                |
-| `tailwind.css`          | `string`  | Global CSS path — this is where custom CSS variables go                                     |
-| `tailwind.baseColor`    | `string`  | Base color of the theme                                                                     |
-| `tailwind.cssVariables` | `boolean` | Whether theming uses CSS variables                                                          |
-| `tailwind.prefix`       | `string`  | Tailwind class prefix                                                                       |
-| `iconLibrary`           | `string`  | Icon library (e.g. `lucide`, `tabler`) — determines the icon import package                 |
-| `rtl`                   | `boolean` | RTL support enabled                                                                         |
-| `pointer`               | `boolean` | Pointer cursor on interactive elements                                                      |
-| `menuColor` / `menuAccent` | `string` | Menu appearance set by the preset                                                          |
-| `aliases.components`    | `string`  | Component import alias (e.g. `@/components`)                                                |
-| `aliases.utils`         | `string`  | Utils import alias (e.g. `@/lib/utils`)                                                     |
-| `aliases.ui`            | `string`  | UI component alias (e.g. `@/components/ui`)                                                 |
-| `aliases.lib`           | `string`  | Lib alias (e.g. `@/lib`)                                                                    |
-| `aliases.composables` / `aliases.hooks` | `string` | Composables alias (e.g. `@/composables`)                                    |
-| `resolvedPaths`         | `object`  | Absolute file-system paths for each alias                                                   |
-| `registries`            | `object`  | Configured custom registries                                                                |
+| Field                                   | Type      | Meaning                                                                                       |
+| --------------------------------------- | --------- | --------------------------------------------------------------------------------------------- |
+| `style`                                 | `string`  | Registry style: `reka-<style>` (e.g. `reka-nova`, `reka-vega`), or `new-york-v4` / `new-york` |
+| `font` / `fontHeading`                  | `string`  | Body and heading font set by the preset                                                       |
+| `typescript`                            | `boolean` | TypeScript flag                                                                               |
+| `tailwind.config`                       | `string`  | Tailwind config path (empty for Tailwind v4)                                                  |
+| `tailwind.css`                          | `string`  | Global CSS path — this is where custom CSS variables go                                       |
+| `tailwind.baseColor`                    | `string`  | Base color of the theme                                                                       |
+| `tailwind.cssVariables`                 | `boolean` | Whether theming uses CSS variables                                                            |
+| `tailwind.prefix`                       | `string`  | Tailwind class prefix                                                                         |
+| `iconLibrary`                           | `string`  | Icon library (e.g. `lucide`, `tabler`) — determines the icon import package                   |
+| `rtl`                                   | `boolean` | RTL support enabled                                                                           |
+| `pointer`                               | `boolean` | Pointer cursor on interactive elements                                                        |
+| `menuColor` / `menuAccent`              | `string`  | Menu appearance set by the preset                                                             |
+| `aliases.components`                    | `string`  | Component import alias (e.g. `@/components`)                                                  |
+| `aliases.utils`                         | `string`  | Utils import alias (e.g. `@/lib/utils`)                                                       |
+| `aliases.ui`                            | `string`  | UI component alias (e.g. `@/components/ui`)                                                   |
+| `aliases.lib`                           | `string`  | Lib alias (e.g. `@/lib`)                                                                      |
+| `aliases.composables` / `aliases.hooks` | `string`  | Composables alias (e.g. `@/composables`)                                                      |
+| `resolvedPaths`                         | `object`  | Absolute file-system paths for each alias                                                     |
+| `registries`                            | `object`  | Configured custom registries                                                                  |
 
 There is no `base` field; the base (`reka`) is the prefix of `style`.
 
@@ -225,19 +225,19 @@ There is no `base` field; the base (`reka`) is the prefix of `style`.
 npx shadcn-vue@latest migrate [migration] [path] [options]
 ```
 
-| Migration | Description                                                   |
-| --------- | ------------------------------------------------------------- |
+| Migration | Description                                                     |
+| --------- | --------------------------------------------------------------- |
 | `cn`      | Replace `clsx` + `tailwind-merge` imports with the `cn` package |
-| `icons`   | Migrate UI components to a different icon library             |
-| `rtl`     | Migrate components to RTL-safe (logical) classes              |
+| `icons`   | Migrate UI components to a different icon library               |
+| `rtl`     | Migrate components to RTL-safe (logical) classes                |
 
 `[path]` is an optional path or glob to limit the files migrated.
 
-| Flag          | Short | Description             | Default |
-| ------------- | ----- | ----------------------- | ------- |
-| `--list`      | `-l`  | List all migrations     | `false` |
+| Flag          | Short | Description              | Default |
+| ------------- | ----- | ------------------------ | ------- |
+| `--list`      | `-l`  | List all migrations      | `false` |
 | `--yes`       | `-y`  | Skip confirmation prompt | `false` |
-| `--cwd <cwd>` | `-c`  | Working directory       | current |
+| `--cwd <cwd>` | `-c`  | Working directory        | current |
 
 ### `build` — Build a custom registry
 
@@ -256,12 +256,12 @@ Builds `registry.json` into individual JSON files for distribution. Default inpu
 
 ## Templates
 
-| Value   | Framework |
-| ------- | --------- |
-| `nuxt`  | Nuxt      |
-| `vite`  | Vite      |
-| `astro` | Astro     |
-| `laravel` | Laravel |
+| Value     | Framework |
+| --------- | --------- |
+| `nuxt`    | Nuxt      |
+| `vite`    | Vite      |
+| `astro`   | Astro     |
+| `laravel` | Laravel   |
 
 ---
 

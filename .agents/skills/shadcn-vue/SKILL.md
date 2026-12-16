@@ -86,64 +86,78 @@ These are the most common patterns that differentiate correct shadcn-vue code. F
 ```html
 <!-- Form layout: FieldGroup + Field, not div + Label. -->
 <FieldGroup>
-  <Field>
-    <FieldLabel for="email">Email</FieldLabel>
-    <Input id="email" />
-  </Field>
+    <Field>
+        <FieldLabel for="email">Email</FieldLabel>
+        <input id="email" />
+    </Field>
 </FieldGroup>
 
 <!-- Validation: data-invalid on Field, aria-invalid on the control. -->
 <Field data-invalid>
-  <FieldLabel>Email</FieldLabel>
-  <Input aria-invalid />
-  <FieldError>Invalid email.</FieldError>
+    <FieldLabel>Email</FieldLabel>
+    <input aria-invalid />
+    <FieldError>Invalid email.</FieldError>
 </Field>
 
 <!-- Icons in buttons: data-icon, no sizing classes. -->
-<Button>
-  <SearchIcon data-icon="inline-start" />
-  Search
-</Button>
+<button>
+    <SearchIcon data-icon="inline-start" />
+    Search
+</button>
 
 <!-- Spacing: gap-*, not space-y-*. -->
-<div class="flex flex-col gap-4">  <!-- correct -->
-<div class="space-y-4">           <!-- wrong -->
+<div class="flex flex-col gap-4">
+    <!-- correct -->
+    <div class="space-y-4">
+        <!-- wrong -->
 
-<!-- Equal dimensions: size-*, not w-* h-*. -->
-<div class="size-10">   <!-- correct -->
-<div class="w-10 h-10"> <!-- wrong -->
+        <!-- Equal dimensions: size-*, not w-* h-*. -->
+        <div class="size-10">
+            <!-- correct -->
+            <div class="w-10 h-10">
+                <!-- wrong -->
 
-<!-- Component sizes: use the size prop when it exists (reka-* styles). -->
-<Avatar size="lg">       <!-- correct -->
-<Avatar class="size-10"> <!-- only when the style has no size prop -->
+                <!-- Component sizes: use the size prop when it exists (reka-* styles). -->
+                <Avatar size="lg">
+                    <!-- correct -->
+                    <Avatar class="size-10">
+                        <!-- only when the style has no size prop -->
 
-<!-- Status colors: Badge variants or semantic tokens, not raw colors. -->
-<Badge variant="secondary">+20.1%</Badge>    <!-- correct -->
-<span class="text-emerald-600">+20.1%</span> <!-- wrong -->
+                        <!-- Status colors: Badge variants or semantic tokens, not raw colors. -->
+                        <Badge variant="secondary">+20.1%</Badge>
+                        <!-- correct -->
+                        <span class="text-emerald-600">+20.1%</span>
+                        <!-- wrong --></Avatar
+                    ></Avatar
+                >
+            </div>
+        </div>
+    </div>
+</div>
 ```
 
 ## Component Selection
 
-| Need                       | Use                                                                                                 |
-| -------------------------- | --------------------------------------------------------------------------------------------------- |
-| Button/action              | `Button` with appropriate variant                                                                   |
-| Form inputs                | `Input`, `Select`, `Combobox`, `Switch`, `Checkbox`, `RadioGroup`, `Textarea`, `InputOTP`, `Slider` |
-| Toggle between 2–7 options | `ToggleGroup` + `ToggleGroupItem`                                                                   |
-| Data display               | `Table`, `Card`, `Badge`, `Avatar`                                                                  |
-| Data table                 | `Table` + TanStack Table v9 (`useTable`, `tableFeatures()`) — see the `data-table` docs              |
-| Chat interface             | `MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker` (Tailwind v4 only)                   |
-| Multi-step question flow   | `Questionnaire` (Tailwind v4 only)                                                                  |
-| Rendered markdown / prose  | Typeset (`class="typeset typeset-<name>"`), not hand-styled elements                                |
-| Loading text / scroll edge | `shimmer` and `scroll-fade` utilities                                                               |
-| Navigation                 | `Sidebar`, `NavigationMenu`, `Breadcrumb`, `Tabs`, `Pagination`                                     |
+| Need                       | Use                                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Button/action              | `Button` with appropriate variant                                                                       |
+| Form inputs                | `Input`, `Select`, `Combobox`, `Switch`, `Checkbox`, `RadioGroup`, `Textarea`, `InputOTP`, `Slider`     |
+| Toggle between 2–7 options | `ToggleGroup` + `ToggleGroupItem`                                                                       |
+| Data display               | `Table`, `Card`, `Badge`, `Avatar`                                                                      |
+| Data table                 | `Table` + TanStack Table v9 (`useTable`, `tableFeatures()`) — see the `data-table` docs                 |
+| Chat interface             | `MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker` (Tailwind v4 only)                       |
+| Multi-step question flow   | `Questionnaire` (Tailwind v4 only)                                                                      |
+| Rendered markdown / prose  | Typeset (`class="typeset typeset-<name>"`), not hand-styled elements                                    |
+| Loading text / scroll edge | `shimmer` and `scroll-fade` utilities                                                                   |
+| Navigation                 | `Sidebar`, `NavigationMenu`, `Breadcrumb`, `Tabs`, `Pagination`                                         |
 | Overlays                   | `Dialog` (modal), `Sheet` (side panel), `Drawer` (swipe-to-dismiss panel), `AlertDialog` (confirmation) |
-| Feedback                   | `vue-sonner` (toast), `Alert`, `Progress`, `Skeleton`, `Spinner`                                   |
-| Command palette            | `CommandDialog` (or `Command` inline)                                                               |
-| Charts                     | `Chart` (wraps Unovis)                                                                              |
-| Layout                     | `Card`, `Separator`, `Resizable`, `ScrollArea`, `Accordion`, `Collapsible`                          |
-| Empty states               | `Empty`                                                                                             |
-| Menus                      | `DropdownMenu`, `ContextMenu`, `Menubar`                                                            |
-| Tooltips/info              | `Tooltip`, `HoverCard`, `Popover`                                                                   |
+| Feedback                   | `vue-sonner` (toast), `Alert`, `Progress`, `Skeleton`, `Spinner`                                        |
+| Command palette            | `CommandDialog` (or `Command` inline)                                                                   |
+| Charts                     | `Chart` (wraps Unovis)                                                                                  |
+| Layout                     | `Card`, `Separator`, `Resizable`, `ScrollArea`, `Accordion`, `Collapsible`                              |
+| Empty states               | `Empty`                                                                                                 |
+| Menus                      | `DropdownMenu`, `ContextMenu`, `Menubar`                                                                |
+| Tooltips/info              | `Tooltip`, `HoverCard`, `Popover`                                                                       |
 
 ## Key Fields
 
@@ -181,10 +195,10 @@ npx shadcn-vue@latest docs button dialog select
 7. **Review added components** — After adding a component or block from any registry, **always read the added files and verify they are correct**. Check for missing sub-components (e.g. `SelectItem` without `SelectGroup`), missing imports, incorrect composition, or violations of the [Critical Rules](#critical-rules). Also replace any icon imports with the project's `iconLibrary` from the project context (e.g. if the registry item uses `@lucide/vue` but the project uses `hugeicons`, swap the imports and icon names accordingly). Fix all issues before moving on.
 8. **Registry must be explicit** — When the user asks to add a block or component, **do not guess the registry**. If no registry is specified (e.g. user says "add a login block" without specifying `@shadcn`, etc.), ask which registry to use. Never default to a registry on behalf of the user.
 9. **Switching presets** — Ask the user first: **overwrite**, **merge**, or **skip**?
-   - **Overwrite**: `npx shadcn-vue@latest apply <code>`. Overwrites detected components, fonts, and CSS variables.
-   - **Merge**: `npx shadcn-vue@latest init --preset <code> --force` (updates `components.json` and CSS only — `init` never touches existing components), then [smart merge](#updating-components) each installed component against the new style.
-   - **Skip**: `npx shadcn-vue@latest init --preset <code> --force`. Only updates config and CSS, leaves components as-is.
-   - **Important**: Always run preset commands inside the user's project directory. `apply` only works in an existing project with a `components.json` file and keeps the base from the current `style`.
+    - **Overwrite**: `npx shadcn-vue@latest apply <code>`. Overwrites detected components, fonts, and CSS variables.
+    - **Merge**: `npx shadcn-vue@latest init --preset <code> --force` (updates `components.json` and CSS only — `init` never touches existing components), then [smart merge](#updating-components) each installed component against the new style.
+    - **Skip**: `npx shadcn-vue@latest init --preset <code> --force`. Only updates config and CSS, leaves components as-is.
+    - **Important**: Always run preset commands inside the user's project directory. `apply` only works in an existing project with a `components.json` file and keeps the base from the current `style`.
 
 ## Updating Components
 
@@ -195,9 +209,9 @@ When the user asks to update a component from upstream while keeping their local
 1. Run `npx shadcn-vue@latest diff` to list installed components that differ from the registry, and the files affected.
 2. For each component, run `npx shadcn-vue@latest diff <component>` to see the line diff between the registry version (for the project's current `style`) and the local file.
 3. Decide per file based on the diff:
-   - No local changes → safe to overwrite with `npx shadcn-vue@latest add <component> --overwrite`.
-   - Has local changes → read the local file, analyze the diff, and apply upstream updates by hand while preserving local modifications.
-   - User says "just update everything" → use `--overwrite`, but confirm first.
+    - No local changes → safe to overwrite with `npx shadcn-vue@latest add <component> --overwrite`.
+    - Has local changes → read the local file, analyze the diff, and apply upstream updates by hand while preserving local modifications.
+    - User says "just update everything" → use `--overwrite`, but confirm first.
 4. **Never use `--overwrite` without the user's explicit approval.**
 
 `diff` only covers components from the default shadcn-vue registry. For items from other registries, use `npx shadcn-vue@latest view <item>` and compare the file contents manually.

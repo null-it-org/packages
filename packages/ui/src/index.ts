@@ -1,16 +1,18 @@
-import { h, type App } from "vue";
-import type { UiConfig } from "./types/UiConfig";
+import type { App } from 'vue';
+import { defaultUiConfig } from './lib/uiConfig';
+import './style.css';
+import type { UiConfig } from './types/UiConfig';
+
+export * from './components/Buttons';
+export type { HttpMethod } from './types/HttpMethod';
+export type { LinkProps } from './types/LinkProps';
+export type { ResolvedLink, UiConfig } from './types/UiConfig';
 
 export default {
-  install(app: App, config?: UiConfig): void {
-    config = {
-      renderLink(link) {
-        return h('a', link)
-      },
-      ...(config ?? {})
-    }
+  install(app: App, config?: Partial<UiConfig>): void {
+    const resolved: UiConfig = { ...defaultUiConfig, ...config };
 
-    app.config.globalProperties.uiConfig = config;
-    app.provide('uiConfig', config);
-  }
-}
+    app.config.globalProperties.uiConfig = resolved;
+    app.provide('uiConfig', resolved);
+  },
+};
