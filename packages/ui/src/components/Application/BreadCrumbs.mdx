@@ -1,0 +1,21 @@
+import { Controls, Meta, Story } from '@storybook/addon-docs/blocks';
+
+import * as BreadCrumbStories from './BreadCrumbs.stories';
+
+<Meta of={BreadCrumbStories} />
+
+# BreadCrumbs
+
+BreadCrumbs component which renders a list of links to navigate through a hierarchy of pages. Latest bread crumb is current.
+
+Links are rendered through `resolveLink` from the UI config. At most `maxBreadCrumbs` entries (default 5) are shown, the oldest are dropped first. The list is hidden below the `sm` breakpoint.
+
+<Story of={BreadCrumbStories.Primary} />
+
+<br />
+
+## Slots & props
+
+Here is a list of all the slots and props the BreadCrumbs component accepts.
+
+<Controls />

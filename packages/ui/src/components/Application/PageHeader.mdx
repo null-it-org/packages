@@ -1,0 +1,21 @@
+import { Story, Meta, Controls } from '@storybook/addon-docs/blocks';
+
+import * as PageHeaderStories from './PageHeader.stories';
+
+<Meta of={PageHeaderStories} />
+
+# PageHeader
+
+PageHeader component which renders a default page header including a title and optional subtitle, breadcrumbs and buttons.
+
+Without a `breadCrumbs` prop, the `breadcrumbs` prop of the current Inertia page is used. Buttons go in the `buttons` slot.
+
+<Story of={PageHeaderStories.WithSubTitleWithBreadCrumbs} />
+
+<br />
+
+## Slots & props
+
+Here is a list of all the slots and props the PageHeader component accepts.
+
+<Controls />
