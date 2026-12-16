@@ -1,0 +1,7 @@
+{
+  "extends": "@null-it/typescript-config/node.json",
+  "compilerOptions": {
+    "resolveJsonModule": true
+  },
+  "include": ["vite.config.*"]
+}
