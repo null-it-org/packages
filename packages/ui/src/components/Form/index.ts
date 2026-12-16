@@ -7,3 +7,4 @@ export {
   type InputSharedProps,
 } from './shared/FormFieldSharedProps';
 export { default as ValidationError, type ValidationErrorProps } from './ValidationError.vue';
+export * from './Input';
