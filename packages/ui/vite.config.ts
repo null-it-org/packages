@@ -23,6 +23,10 @@ export default defineConfig({
       external: id => [...Object.keys(pkg.dependencies)].some(dep => id === dep || id.startsWith(`${dep}/`)),
     },
   },
+  // Lazily imported, so Vite doesn't find it up front and would reload in the middle of a test run
+  optimizeDeps: {
+    include: ['highlight.js/lib/common', 'highlight.js/lib/core'],
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
