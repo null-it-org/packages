@@ -55,7 +55,7 @@ export const Reset: Story = {
 
 export const ExternalValue: Story = {
   play: async ({ canvas }) => {
-    form().setData({ sku: 'from outside' });
+    Object.assign(form(), { sku: 'from outside' });
     await waitFor(() => expect(canvas.getByRole('textbox')).toHaveValue('from outside'));
   },
 };
@@ -133,7 +133,7 @@ export const WithButton: Story = {
       name: 'sku',
       label: 'SKU',
       button: { 'icon': 'mdi:trash-can-outline', 'variant': 'destructive', 'aria-label': 'Clear SKU' },
-      onButtonClicked: () => form().setData({ sku: '' }),
+      onButtonClicked: () => Object.assign(form(), { sku: '' }),
     },
     initialData: { sku: 'clear me' },
   },

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { router } from '@inertiajs/vue3';
-import { client, type Form } from 'laravel-precognition-vue-inertia';
+import { router, type InertiaPrecognitiveForm } from '@inertiajs/vue3';
 import { expect, fn, spyOn, userEvent, waitFor } from 'storybook/test';
 import { ref, useTemplateRef, watchEffect } from 'vue';
 import {
@@ -28,7 +27,7 @@ type Args = {
   customSubmit?: () => void;
 };
 
-let form!: Form<FormData>;
+let form!: InertiaPrecognitiveForm<FormData>;
 const output = ref<FormData>();
 
 /** The precognitive requests of the current story */
@@ -37,36 +36,38 @@ let requests: { url?: string; method?: string; data: FormData; only: string }[] 
 let backendErrors: Record<string, string[]> = {};
 
 function mockPrecognition() {
-  const axios = client.axios();
-  const original = axios.defaults.adapter;
+  const original = window.fetch.bind(window);
 
-  axios.defaults.adapter = config => {
-    const only = String(config.headers['Precognition-Validate-Only'] ?? '');
+  // Inertia sends precognitive requests with `fetch`
+  window.fetch = (input, init) => {
+    const headers = new Headers(init?.headers);
+    if (headers.get('Precognition') !== 'true') {
+      return original(input, init);
+    }
+
+    const only = headers.get('Precognition-Validate-Only') ?? '';
     requests.push({
-      url: config.url,
-      method: config.method,
-      data: JSON.parse(String(config.data)) as FormData,
+      url: input instanceof Request ? input.url : String(input),
+      method: init?.method?.toLowerCase(),
+      data: JSON.parse(init?.body as string) as FormData,
       only,
     });
 
     // Like Laravel, only the fields that were asked for are validated
     const errors = Object.fromEntries(Object.entries(backendErrors).filter(([key]) => only.split(',').includes(key)));
-    const failed = Object.keys(errors).length > 0;
-    const response = {
-      config,
-      status: failed ? 422 : 204,
-      statusText: '',
-      data: failed ? { message: 'Invalid', errors } : '',
-      headers: { 'precognition': 'true', 'precognition-success': failed ? undefined : 'true' },
-    };
 
-    return failed
-      ? Promise.reject(Object.assign(new Error('Invalid'), { isAxiosError: true, config, response }))
-      : Promise.resolve(response);
+    return Promise.resolve(
+      Object.keys(errors).length > 0
+        ? Response.json({ message: 'Invalid', errors }, { status: 422, headers: { Precognition: 'true' } })
+        : new Response(null, {
+            status: 204,
+            headers: { 'Precognition': 'true', 'Precognition-Success': 'true' },
+          }),
+    );
   };
 
   return () => {
-    axios.defaults.adapter = original;
+    window.fetch = original;
   };
 }
 
@@ -85,7 +86,7 @@ const meta: Meta<Args> = {
   render: args => ({
     components: { FormWrapper, IncrementFormField, SwitchFormField, TextAreaFormField, TextFormField },
     setup() {
-      const wrapper = useTemplateRef<{ form: Form<FormData> }>('wrapper');
+      const wrapper = useTemplateRef<{ form: InertiaPrecognitiveForm<FormData> }>('wrapper');
       watchEffect(() => {
         if (wrapper.value) {
           form = wrapper.value.form;
@@ -193,6 +194,46 @@ export const PrecognitionDisabled: Story = {
     await userEvent.click(canvas.getByRole('switch'));
     await wait(300);
     await expect(requests).toEqual([]);
+  },
+};
+
+/** Inertia 3 replaces all errors in `setError` of a precognitive form, which `FormWrapper` undoes */
+export const ErrorsAreMerged: Story = {
+  args: { disablePrecognition: true },
+  play: async () => {
+    form.setError('name' as never, 'Name error');
+    form.setError('sku' as never, 'SKU error');
+    await expect(form.errors).toEqual({ name: 'Name error', sku: 'SKU error' });
+
+    form.setError({ stock: 'Stock error' } as never);
+    await expect(form.errors).toEqual({ name: 'Name error', sku: 'SKU error', stock: 'Stock error' });
+
+    form.clearErrors('sku' as never);
+    await expect(form.errors).toEqual({ name: 'Name error', stock: 'Stock error' });
+
+    // `setErrors` replaces them
+    form.setErrors({ description: 'Description error' });
+    await expect(form.errors).toEqual({ description: 'Description error' });
+
+    form.clearErrors();
+    await expect(form.errors).toEqual({});
+    await expect(form.hasErrors).toBe(false);
+  },
+};
+
+export const PrecognitiveValidationKeepsOtherErrors: Story = {
+  play: async ({ canvas }) => {
+    form.setError('sku' as never, 'The sku has already been taken.');
+    backendErrors = { name: ['The name is too short.'] };
+
+    const name = canvas.getByRole('textbox', { name: 'Name' });
+    await userEvent.type(name, 'a');
+    await waitFor(() => expect(name).toHaveAccessibleDescription('The name is too short.'));
+    await expect(form.errors).toEqual({ name: 'The name is too short.', sku: 'The sku has already been taken.' });
+
+    backendErrors = {};
+    await userEvent.type(name, 'bc');
+    await waitFor(() => expect(form.errors).toEqual({ sku: 'The sku has already been taken.' }));
   },
 };
 

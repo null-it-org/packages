@@ -1,4 +1,4 @@
-import type { Form } from 'laravel-precognition-vue-inertia';
+import type { InertiaPrecognitiveForm } from '@inertiajs/vue3';
 import type { InjectionKey } from 'vue';
 
 /** A value that can be held by the data of a form */
@@ -8,7 +8,7 @@ export type FormValue =
 export type FormData = Record<string, FormValue>;
 
 export type FormContext = {
-  form: Form<FormData>;
+  form: InertiaPrecognitiveForm<FormData>;
   debug: boolean;
   precognitive: boolean;
 };

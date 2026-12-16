@@ -31,7 +31,7 @@ export const Primary: Story = {
     await expectData('stock', 0);
     await expect(input).toHaveValue('0');
 
-    form().setData({ stock: 7 });
+    Object.assign(form(), { stock: 7 });
     await waitFor(() => expect(input).toHaveValue('7'));
     form().reset();
     await waitFor(() => expect(input).toHaveValue('1'));

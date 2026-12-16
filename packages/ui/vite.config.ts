@@ -28,7 +28,7 @@ export default defineConfig({
   },
   optimizeDeps: {
     // Discovered late otherwise, which reloads the story tests halfway through
-    include: ['@inertiajs/vue3', '@tanstack/vue-table', 'laravel-precognition-vue-inertia'],
+    include: ['@inertiajs/vue3', '@tanstack/vue-table'],
   },
   resolve: {
     alias: {

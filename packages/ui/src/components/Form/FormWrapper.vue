@@ -10,8 +10,8 @@
 </template>
 
 <script setup lang="ts">
-import type { VisitOptions } from '@inertiajs/core';
-import { useForm, type Form } from 'laravel-precognition-vue-inertia';
+import type { Method, VisitOptions } from '@inertiajs/core';
+import { useForm, type InertiaPrecognitiveForm } from '@inertiajs/vue3';
 import { provide, unref, watch, type HTMLAttributes, type MaybeRef } from 'vue';
 import { cn } from '../../lib/utils';
 import type { HttpMethod } from '../../types/HttpMethod';
@@ -60,13 +60,30 @@ const emit = defineEmits<{
 
 defineSlots<{
   /** The fields of the form */
-  default?: (props: { form: Form<FormData> }) => unknown;
+  default?: (props: { form: InertiaPrecognitiveForm<FormData> }) => unknown;
   /** Replaces the submit button */
-  submit?: (props: { form: Form<FormData> }) => unknown;
+  submit?: (props: { form: InertiaPrecognitiveForm<FormData> }) => unknown;
 }>();
 
 const method = props.method.toLowerCase() as 'get' | 'post' | 'put' | 'patch' | 'delete';
-const form = useForm(method, props.url, unref(props.initialData));
+// Inferring the type of the form from the recursive `FormData` is too deep for TypeScript
+const form = (useForm as unknown as (method: Method, url: string, data: FormData) => InertiaPrecognitiveForm<FormData>)(
+  method,
+  props.url,
+  unref(props.initialData),
+);
+
+// A precognitive Inertia form replaces all of its errors in `setError`, where a regular one adds to them
+const setError = form.setError.bind(form) as (errors: Record<string, string>) => unknown;
+form.setError = ((field: string | Record<string, string>, value: string) => {
+  setError({ ...form.errors, ...(typeof field === 'string' ? { [field]: value } : field) });
+  return form;
+}) as typeof form.setError;
+form.setErrors = errors => {
+  form.clearErrors();
+  setError(errors as Record<string, string>);
+  return form;
+};
 
 if (props.validationTimeout !== undefined) {
   form.setValidationTimeout(props.validationTimeout);
