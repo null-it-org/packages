@@ -25,8 +25,13 @@ export default meta;
 type Story = StoryObj<typeof LightBox>;
 type LightBoxImages = { src: string; title: string }[];
 
+function getOverlay(canvasElement: HTMLElement) {
+  return within(getPopover(canvasElement)!);
+}
+
 function getPopover(canvasElement: HTMLElement): HTMLElement | null {
-  return within(canvasElement).queryByTestId('light-box-popover');
+  // The overlay is teleported out of the canvas
+  return within(canvasElement.ownerDocument.body).queryByTestId('light-box-popover');
 }
 
 async function open(canvasElement: HTMLElement): Promise<HTMLElement> {
@@ -52,7 +57,7 @@ async function expectImage(canvasElement: HTMLElement, image: LightBoxImages[num
 }
 
 async function close(canvasElement: HTMLElement): Promise<void> {
-  await userEvent.click(within(canvasElement).getByLabelText('close image preview button'));
+  await userEvent.click(getOverlay(canvasElement).getByLabelText('Close'));
   await expectClosed(canvasElement);
 }
 
@@ -63,9 +68,9 @@ export const Primary: Story = {
     await expectImage(canvasElement, args.images[0]);
 
     await step('No navigation for a single image', async () => {
-      const canvas = within(canvasElement);
-      await expect(canvas.queryByLabelText('next image button')).not.toBeInTheDocument();
-      await expect(canvas.queryByLabelText('previous image button')).not.toBeInTheDocument();
+      const canvas = getOverlay(canvasElement);
+      await expect(canvas.queryByLabelText('Next image')).not.toBeInTheDocument();
+      await expect(canvas.queryByLabelText('Previous image')).not.toBeInTheDocument();
     });
 
     await step('Close with the button', async () => {
@@ -90,8 +95,7 @@ export const ZoomAndRotate: Story = {
     await open(canvasElement);
     await expectImage(canvasElement, args.images[0]);
 
-    const canvas = within(canvasElement);
-    const click = (label: string) => userEvent.click(canvas.getByLabelText(label));
+    const click = (label: string) => userEvent.click(getOverlay(canvasElement).getByLabelText(label));
     const transform = () => within(getPopover(canvasElement)!).getByRole('img').parentElement!.style.transform;
     const scale = () => parseFloat(transform().match(/scale\(([\d.]+)\)/)![1]);
     const rotation = () => parseFloat(transform().match(/rotate\((-?[\d.]+)deg\)/)![1]);
@@ -99,27 +103,27 @@ export const ZoomAndRotate: Story = {
     await step('Zoom', async () => {
       const original = scale();
 
-      await click('zoom in button');
+      await click('Zoom in');
       await waitFor(() => expect(scale()).toBeGreaterThan(original));
 
-      await click('zoom out button');
+      await click('Zoom out');
       await waitFor(() => expect(scale()).toBeCloseTo(original));
 
-      await click('zoom in button');
-      await click('zoom in button');
+      await click('Zoom in');
+      await click('Zoom in');
       await waitFor(() => expect(scale()).toBeGreaterThan(original));
-      await click('resize image button');
+      await click('Reset zoom');
       await waitFor(() => expect(scale()).toEqual(original));
     });
 
     await step('Rotate', async () => {
       await expect(rotation()).toEqual(0);
       for (const degrees of [90, 180, 270, 360]) {
-        await click('image rotate right button');
+        await click('Rotate right');
         await waitFor(() => expect(rotation()).toEqual(degrees));
       }
       for (const degrees of [270, 180, 90, 0]) {
-        await click('image rotate left button');
+        await click('Rotate left');
         await waitFor(() => expect(rotation()).toEqual(degrees));
       }
     });
@@ -135,22 +139,22 @@ export const Multiple: Story = {
   },
   play: async ({ canvasElement, step, args }) => {
     const [first, second] = args.images as [LightBoxImages[number], LightBoxImages[number]];
-    const canvas = within(canvasElement);
     await open(canvasElement);
     await expectImage(canvasElement, first);
+    const canvas = getOverlay(canvasElement);
 
     await step('Buttons navigate and stop at both ends', async () => {
-      await expect(canvas.getByLabelText('previous image button')).toHaveClass('disable');
-      await expect(getComputedStyle(canvas.getByLabelText('previous image button')).cursor).toBe('not-allowed');
+      await expect(canvas.getByLabelText('Previous image')).toHaveAttribute('aria-disabled', 'true');
+      await expect(getComputedStyle(canvas.getByLabelText('Previous image')).cursor).toBe('not-allowed');
 
-      await userEvent.click(canvas.getByLabelText('next image button'));
+      await userEvent.click(canvas.getByLabelText('Next image'));
       await expectImage(canvasElement, second);
-      await expect(canvas.getByLabelText('next image button')).toHaveClass('disable');
+      await expect(canvas.getByLabelText('Next image')).toHaveAttribute('aria-disabled', 'true');
 
-      await userEvent.click(canvas.getByLabelText('next image button'));
+      await userEvent.click(canvas.getByLabelText('Next image'));
       await expectImage(canvasElement, second);
 
-      await userEvent.click(canvas.getByLabelText('previous image button'));
+      await userEvent.click(canvas.getByLabelText('Previous image'));
       await expectImage(canvasElement, first);
     });
 
@@ -185,12 +189,77 @@ export const StartIndex: Story = {
 export const KeyboardOpen: Story = {
   play: async ({ canvasElement, args }) => {
     const target = within(canvasElement).getByRole('button', { name: 'Open photo' });
-    await expect(getComputedStyle(target).cursor).toBe('pointer');
+    await expect(getComputedStyle(target).cursor).toBe('zoom-in');
 
     await userEvent.tab();
     await expect(target).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expectImage(canvasElement, args.images[0]);
+  },
+};
+
+export const KeyboardControls: Story = {
+  args: Multiple.args,
+  play: async ({ canvasElement, step, args }) => {
+    const [first, second] = args.images as [LightBoxImages[number], LightBoxImages[number]];
+    const target = within(canvasElement).getByTestId('light-box-target');
+    await open(canvasElement);
+    await expectImage(canvasElement, first);
+
+    const control = (label: string) => getOverlay(canvasElement).getByLabelText(label);
+    // DOM order: navigation, close, toolbar
+    const order = [
+      'Zoom in',
+      'Zoom out',
+      'Reset zoom',
+      'Rotate left',
+      'Rotate right',
+      'Previous image',
+      'Next image',
+      'Close',
+    ];
+
+    await step('Focus moves into the overlay', async () => {
+      await waitFor(() => expect(control('Close')).toHaveFocus());
+    });
+
+    await step('Tab reaches every control and stays inside the overlay', async () => {
+      for (const label of order) {
+        await userEvent.tab();
+        await expect(control(label)).toHaveFocus();
+      }
+      await userEvent.tab({ shift: true });
+      await expect(control('Next image')).toHaveFocus();
+    });
+
+    await step('Focus cannot be moved behind the overlay', async () => {
+      target.focus();
+      await waitFor(() => expect(getPopover(canvasElement)!.contains(document.activeElement)).toBe(true));
+    });
+
+    await step('Controls are operated from the keyboard', async () => {
+      control('Next image').focus();
+      await userEvent.keyboard('{Enter}');
+      await expectImage(canvasElement, second);
+    });
+
+    await step('Focus returns to the trigger on close', async () => {
+      control('Close').focus();
+      await userEvent.keyboard('{Enter}');
+      await expectClosed(canvasElement);
+      await waitFor(() => expect(target).toHaveFocus());
+    });
+  },
+};
+
+export const TransformedAncestor: Story = {
+  decorators: [
+    () => ({ template: '<div style="transform: translateZ(0); width: 120px; overflow: hidden"><story /></div>' }),
+  ],
+  play: async ({ canvasElement }) => {
+    const popover = await open(canvasElement);
+    await expect(canvasElement).not.toContainElement(popover);
+    await expect(popover.getBoundingClientRect().width).toBe(document.documentElement.clientWidth);
   },
 };
 
