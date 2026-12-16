@@ -20,8 +20,15 @@ export default defineConfig({
       cssFileName: 'style',
     },
     rolldownOptions: {
-      external: id => [...Object.keys(pkg.dependencies)].some(dep => id === dep || id.startsWith(`${dep}/`)),
+      external: id =>
+        [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)].some(
+          dep => id === dep || id.startsWith(`${dep}/`),
+        ),
     },
+  },
+  optimizeDeps: {
+    // Discovered late otherwise, which reloads the story tests halfway through
+    include: ['@inertiajs/vue3', 'laravel-precognition-vue-inertia'],
   },
   resolve: {
     alias: {

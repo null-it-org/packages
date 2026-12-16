@@ -9,3 +9,6 @@ export {
 } from './shared/FormFieldSharedProps';
 export { default as ValidationError, type ValidationErrorProps } from './ValidationError.vue';
 export * from './Input';
+export * from './Field';
+export { default as FormWrapper, type FormWrapperProps } from './FormWrapper.vue';
+export type { FormData, FormValue } from './shared/FormContext';

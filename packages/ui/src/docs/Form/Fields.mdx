@@ -1,0 +1,166 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as TextInput from '../../components/Form/Input/TextInput.stories';
+import * as TextAreaInput from '../../components/Form/Input/TextAreaInput.stories';
+import * as IncrementInput from '../../components/Form/Input/IncrementInput.stories';
+import * as SwitchInput from '../../components/Form/Input/SwitchInput.stories';
+import * as CheckboxInput from '../../components/Form/Input/CheckboxInput.stories';
+import * as RadioGroupInput from '../../components/Form/Input/RadioGroupInput.stories';
+import * as SliderInput from '../../components/Form/Input/SliderInput.stories';
+import * as CalendarInput from '../../components/Form/Input/CalendarInput.stories';
+import * as CalendarRangeInput from '../../components/Form/Input/CalendarRangeInput.stories';
+import * as DateInput from '../../components/Form/Input/DateInput.stories';
+import * as DateRangeInput from '../../components/Form/Input/DateRangeInput.stories';
+import * as TimeInput from '../../components/Form/Input/TimeInput.stories';
+import * as ComboboxInput from '../../components/Form/Input/ComboboxInput.stories';
+import * as RemoteComboboxInput from '../../components/Form/Input/RemoteComboboxInput.stories';
+import * as FormLabel from '../../components/Form/FormLabel.stories';
+import * as ValidationError from '../../components/Form/ValidationError.stories';
+
+<Meta title="Docs/Form/Fields" />
+
+# Form fields
+
+Every `*Input` component has a `*FormField` variant, which takes the same props but is bound to a form by its `name` instead of a `v-model`.
+See [Building forms](?path=/docs/docs-form-building--docs) for how to use them.
+
+## Shared functionality
+
+Every input renders a `FormLabel` and a `ValidationError`.
+
+The `FormLabel` shows the `label`, an asterisk when the input is `required` and, when there is a `description`, an `i` icon with the description in a tooltip.
+
+<Canvas of={FormLabel.Primary} meta={FormLabel} />
+
+The `ValidationError` shows the `error` underneath the input, which also marks the input as invalid.
+It keeps its height while there is no error, so the page doesn't jump when one appears.
+Inside a form, a field shows the error of the form for its `name`, and falls back to its `error` prop.
+
+<Canvas of={ValidationError.Primary} meta={ValidationError} />
+
+# Inputs
+
+## TextInput
+
+<Canvas of={TextInput.Primary} meta={TextInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={TextInput.Primary} />
+</details>
+
+## TextAreaInput
+
+<Canvas of={TextAreaInput.Primary} meta={TextAreaInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={TextAreaInput.Primary} />
+</details>
+
+## IncrementInput
+
+<Canvas of={IncrementInput.Primary} meta={IncrementInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={IncrementInput.Primary} />
+</details>
+
+## SwitchInput
+
+<Canvas of={SwitchInput.Primary} meta={SwitchInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={SwitchInput.Primary} />
+</details>
+
+## CheckboxInput
+
+<Canvas of={CheckboxInput.Primary} meta={CheckboxInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={CheckboxInput.Primary} />
+</details>
+
+## RadioGroupInput
+
+<Canvas of={RadioGroupInput.Primary} meta={RadioGroupInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={RadioGroupInput.Primary} />
+</details>
+
+## SliderInput
+
+<Canvas of={SliderInput.Primary} meta={SliderInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={SliderInput.Primary} />
+</details>
+
+## CalendarInput
+
+<Canvas of={CalendarInput.Primary} meta={CalendarInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={CalendarInput.Primary} />
+</details>
+
+## CalendarRangeInput
+
+<Canvas of={CalendarRangeInput.Primary} meta={CalendarRangeInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={CalendarRangeInput.Primary} />
+</details>
+
+## DateInput
+
+<Canvas of={DateInput.Primary} meta={DateInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={DateInput.Primary} />
+</details>
+
+## DateRangeInput
+
+<Canvas of={DateRangeInput.Primary} meta={DateRangeInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={DateRangeInput.Primary} />
+</details>
+
+## TimeInput
+
+<Canvas of={TimeInput.Primary} meta={TimeInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={TimeInput.Primary} />
+</details>
+
+## ComboboxInput
+
+<Canvas of={ComboboxInput.Primary} meta={ComboboxInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={ComboboxInput.Primary} />
+</details>
+
+## RemoteComboboxInput
+
+<Canvas of={RemoteComboboxInput.Primary} meta={RemoteComboboxInput} />
+
+<details>
+  <summary>Click here to see the controls</summary>
+  <Controls of={RemoteComboboxInput.Primary} />
+</details>
