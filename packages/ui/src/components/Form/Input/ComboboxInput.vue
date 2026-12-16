@@ -81,6 +81,7 @@
                   ? 'h-10 rounded-none border-0 border-b shadow-none focus-visible:ring-0'
                   : 'sr-only h-px w-px border-0 p-0'
               "
+              :display-value="emptySearch"
               :readonly="!allowFiltering"
               data-testid="combobox-input-search"
               placeholder="Search..."
@@ -259,6 +260,11 @@ function onOpenChange(value: boolean) {
   if (!value) {
     search.value = '';
   }
+}
+
+/** reka-ui resets the search field to the selected value when that is not an object, which would search for it */
+function emptySearch() {
+  return '';
 }
 
 const trigger = useTemplateRef('trigger');
