@@ -31,7 +31,7 @@ export function filterToParameter(value: unknown, filter: DataTableFilter): stri
 
   switch (filter.type) {
     case 'search':
-      return String(value as string | number).trim() || undefined;
+      return (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '') || undefined;
     case 'boolean':
       return String(getOptionValue(value, 'value', value));
     case 'date':

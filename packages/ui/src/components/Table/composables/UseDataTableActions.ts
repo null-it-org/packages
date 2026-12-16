@@ -29,8 +29,8 @@ export function useDataTableActions<T extends RowData>(actions: DataTableAction<
       cell: ({ row }) =>
         h(DataTableButtonCell, {
           record: row.original as DataTableRow,
-          buttonActions: actions.slice(0, buttons) as DataTableAction[],
-          dropdownActions: actions.slice(buttons) as DataTableAction[],
+          buttonActions: (actions as unknown as DataTableAction[]).slice(0, buttons),
+          dropdownActions: (actions as unknown as DataTableAction[]).slice(buttons),
         }),
     });
   }

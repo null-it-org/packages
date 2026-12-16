@@ -1,6 +1,5 @@
 import { Icon } from '@iconify/vue';
 import {
-  type AccessorKeyColumnDef,
   type ColumnDef,
   type ColumnDefTemplate,
   createColumnHelper,
@@ -69,7 +68,7 @@ export class DataTableConfig<T extends DataTableRow = any> {
     const helper = createColumnHelper<T>();
     const columns = this.columns.map(column =>
       column.type === 'accessor'
-        ? ({ accessorKey: column.tanstackDefinition.id, ...column.tanstackDefinition } as AccessorKeyColumnDef<T>)
+        ? { accessorKey: column.tanstackDefinition.id, ...column.tanstackDefinition }
         : helper.display(column.tanstackDefinition as DisplayColumnDef<T>),
     );
 
@@ -100,7 +99,7 @@ export class DataTableConfig<T extends DataTableRow = any> {
         header: header ?? id,
         id,
         enableColumnFilter: Boolean(filter),
-      } as DataTableColumn<T>['tanstackDefinition'],
+      },
     });
 
     return this;
@@ -192,7 +191,7 @@ export class DataTableConfig<T extends DataTableRow = any> {
   }
 
   public addAction(action: DataTableAction<T>, type?: DataTableActionButton) {
-    this.actions.push({ label: 'Action', ...(type ? getActionDefaults(type) : {}), ...action } as DataTableAction<T>);
+    this.actions.push({ label: 'Action', ...(type ? getActionDefaults(type) : {}), ...action });
     return this;
   }
 }

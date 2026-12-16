@@ -23,11 +23,11 @@
           data-testid="data-table-head-filter"
           @submit.prevent="emit('filter')"
         >
-          <TextInput
+          <Input
             v-model="filterValue"
             :aria-label="`Filter by ${label}`"
             :placeholder="filter.placeholder ?? label"
-            class="w-full"
+            class="h-9 w-full font-normal"
           />
         </form>
 
@@ -84,7 +84,6 @@ import { FlexRender, type Column, type Header, type Table } from '@tanstack/vue-
 import { computed } from 'vue';
 import { cn } from '../../../lib/utils';
 import { BaseButton } from '../../Buttons';
-import TextInput from '../../Form/Input/TextInput.vue';
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -95,6 +94,7 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from '../../ui/context-menu';
+import { Input } from '../../ui/input';
 import { TableHead } from '../../ui/table';
 import type { DataTableFilter, DataTableRow } from '../types';
 
@@ -139,7 +139,7 @@ const sortingTitle = computed(() => {
 
 const ariaSort = computed(() => {
   const sorted = column.value.getIsSorted();
-  return sorted ? (`${sorted}ending` as 'ascending' | 'descending') : undefined;
+  return sorted ? `${sorted}ending` : undefined;
 });
 
 const filterValue = computed({

@@ -129,9 +129,9 @@ async function request(index: number) {
 }
 
 async function lastParams(expected: Record<string, string | null>) {
-  await waitFor(() => {
+  await waitFor(async () => {
     const params = calls.at(-1)!.url.searchParams;
-    expect(Object.fromEntries(Object.keys(expected).map(key => [key, params.get(key)]))).toEqual(expected);
+    await expect(Object.fromEntries(Object.keys(expected).map(key => [key, params.get(key)]))).toEqual(expected);
   });
 }
 
@@ -424,7 +424,7 @@ export const FilterSheet: Story = {
     });
 
     await step('Clear all filters', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Clear all filters' }));
+      await userEvent.click(await canvas.findByRole('button', { name: 'Clear all filters' }));
       await lastParams({ 'filter[active]': null, 'filter[status]': null });
       await expect(canvas.queryByTestId('data-table-clear-filters')).not.toBeInTheDocument();
     });
@@ -502,10 +502,10 @@ export const UrlSync: Story = {
     await expect(await canvas.findByRole('textbox', { name: 'Filter by SKU' })).toHaveValue('SKU-02');
 
     // Parameters that are no filter (anymore) are dropped from the URL
-    await waitFor(() => {
+    await waitFor(async () => {
       const params = new URLSearchParams(window.location.search);
-      expect(params.has('products[removed]')).toBe(false);
-      expect(params.has('products[active]')).toBe(false);
+      await expect(params.has('products[removed]')).toBe(false);
+      await expect(params.has('products[active]')).toBe(false);
     });
 
     const input = canvas.getByRole('textbox', { name: 'Filter by SKU' });
@@ -513,7 +513,7 @@ export const UrlSync: Story = {
     await userEvent.type(input, 'SKU-03{Enter}');
     await waitFor(() => expect(new URLSearchParams(window.location.search).get('products[sku]')).toBe('SKU-03'));
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Clear all filters' }));
+    await userEvent.click(await canvas.findByRole('button', { name: 'Clear all filters' }));
     await waitFor(() => expect(new URLSearchParams(window.location.search).has('products[sku]')).toBe(false));
   },
 };

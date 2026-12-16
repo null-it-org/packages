@@ -49,7 +49,7 @@
               v-else-if="column.filter?.type === 'date'"
               :close-on-select="false"
               :label="labelOf(column)"
-              :model-value="draft[key] as DateValue | undefined"
+              :model-value="draft[key] as DateModel"
               :placeholder="column.filter.placeholder"
               class="w-full"
               @update:model-value="value => (draft[key] = value)"
@@ -59,7 +59,7 @@
               v-else-if="column.filter?.type === 'daterange'"
               :close-on-select="false"
               :label="labelOf(column)"
-              :model-value="draft[key] as DateRangeValue | undefined"
+              :model-value="draft[key] as RangeModel"
               :placeholder="column.filter.placeholder"
               class="w-full"
               @update:model-value="value => (draft[key] = value)"
@@ -70,7 +70,7 @@
               :allow-filtering="false"
               :label="labelOf(column)"
               :model-value="draft[key] as Option"
-              :options="booleanOptions(column.filter)"
+              :options="optionsOf(column.filter)"
               :placeholder="column.filter.placeholder"
               class="w-full"
               @update:model-value="value => (draft[key] = value)"
@@ -127,6 +127,8 @@ import { booleanOptions } from '../filterValues';
 import type { DataTableColumn, DataTableFilter } from '../types';
 
 type Option = ComboboxInputValue;
+type DateModel = DateValue | undefined;
+type RangeModel = DateRangeValue | undefined;
 
 const props = defineProps<{
   filterColumns: Record<string, DataTableColumn>;
@@ -155,6 +157,15 @@ function submit() {
 function labelOf(column: DataTableColumn) {
   const { header, id } = column.tanstackDefinition;
   return typeof header === 'string' ? header : id;
+}
+
+// Cached, because a new array on every render makes the combobox resolve its value again, which renders again
+const booleanOptionCache = new WeakMap<DataTableFilter, ReturnType<typeof booleanOptions>>();
+
+function optionsOf(filter: DataTableFilter & { type: 'boolean' }) {
+  const options = booleanOptionCache.get(filter) ?? booleanOptions(filter);
+  booleanOptionCache.set(filter, options);
+  return options;
 }
 
 function remoteProps(filter: DataTableFilter & { type: 'remoteselect' }) {
