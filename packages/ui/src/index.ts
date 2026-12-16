@@ -3,6 +3,7 @@ import { defaultUiConfig } from './lib/uiConfig';
 import './style.css';
 import type { UiConfig } from './types/UiConfig';
 
+export * from './components/Application';
 export * from './components/Buttons';
 export type { HttpMethod } from './types/HttpMethod';
 export type { LinkProps } from './types/LinkProps';

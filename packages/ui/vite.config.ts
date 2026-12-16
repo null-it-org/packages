@@ -44,6 +44,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            // Wider than the `md` breakpoint. The addon can't apply story viewports with Vitest 5
+            viewport: { width: 1280, height: 720 },
             provider: playwright({}),
             instances: [
               {
