@@ -7,13 +7,15 @@
         <span
           v-for="(value, index) in values"
           :key="index"
+          :aria-disabled="disabled || undefined"
           :class="cn('min-w-8 text-center text-sm tabular-nums', disabled && 'opacity-50')"
           data-testid="slider-input-value"
         >
           {{ value }}
         </span>
       </template>
-      <Slider
+      <!-- Composed from the reka-ui primitives (with the shadcn-vue classes), because the thumbs need their own attributes -->
+      <SliderRoot
         ref="slider"
         :disabled
         :max
@@ -23,11 +25,21 @@
         :name
         :required
         :step
-        :thumb-attrs
+        class="relative flex w-full cursor-pointer touch-none items-center select-none data-[disabled]:cursor-not-allowed"
         data-testid="slider-input-input"
         @update:model-value="value => (modelValue = value)"
         @value-commit="(value: number[]) => emit('value-commit', value)"
-      />
+      >
+        <SliderTrack class="bg-secondary relative h-2 w-full grow overflow-hidden rounded-full">
+          <SliderRange class="bg-primary absolute h-full" />
+        </SliderTrack>
+        <SliderThumb
+          v-for="(_, index) in values"
+          :key="index"
+          v-bind="thumbAttrs(index)"
+          class="border-primary bg-background ring-offset-background focus-visible:ring-ring block h-5 w-5 cursor-grab rounded-full border-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:cursor-grabbing data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+        />
+      </SliderRoot>
     </div>
 
     <ValidationError :id="ids.error" :error />
@@ -35,9 +47,9 @@
 </template>
 
 <script setup lang="ts">
+import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui';
 import { computed, useAttrs, useTemplateRef, type ComponentPublicInstance } from 'vue';
 import { cn } from '../../../lib/utils';
-import { Slider } from '../../ui/slider';
 import FormLabel from '../FormLabel.vue';
 import { InputSharedDefaults, type InputSharedProps, useFormFieldA11y } from '../shared/FormFieldSharedProps';
 import ValidationError from '../ValidationError.vue';

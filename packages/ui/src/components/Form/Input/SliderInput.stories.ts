@@ -218,6 +218,7 @@ export const Disabled: Story = {
   play: async ({ canvas }) => {
     const thumb = canvas.getByRole('slider', { name: 'Label' });
     await expect(thumb).toHaveAttribute('aria-disabled', 'true');
+    await expect(canvas.getByTestId('slider-input-value')).toHaveAttribute('aria-disabled', 'true');
     await expect(getComputedStyle(thumb).cursor).toBe('not-allowed');
     await expect(getComputedStyle(canvas.getByTestId('slider-input-input')).cursor).toBe('not-allowed');
     await expect(canvas.getByTestId('form-label-label')).toHaveClass('cursor-not-allowed');
