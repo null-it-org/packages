@@ -4,6 +4,7 @@ import './style.css';
 import type { UiConfig } from './types/UiConfig';
 
 export * from './components/Buttons';
+export * from './components/Form';
 export * from './components/Tooltips';
 export type { HttpMethod } from './types/HttpMethod';
 export type { LinkProps } from './types/LinkProps';
