@@ -1,11 +1,23 @@
-name: Release ui
+# `ui` depends on `communication`, so both are published from one workflow: separate
+# workflows would start in parallel on the same release, and `ui` could be published
+# while the version of `communication` it pins does not exist yet.
+name: Release communication and ui
 
 on:
   release:
     types: [published]
 
 jobs:
-  publish:
+  communication:
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      name: '@null-it/communication'
+
+  ui:
+    needs: communication
     permissions:
       contents: read
       packages: write
