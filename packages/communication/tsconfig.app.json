@@ -1,0 +1,5 @@
+{
+  "extends": "@null-it/typescript-config/app.json",
+  "include": ["./src"],
+  "exclude": ["./src/**/__tests__"]
+}
