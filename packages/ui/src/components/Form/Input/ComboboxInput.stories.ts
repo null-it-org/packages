@@ -289,7 +289,15 @@ export const IncompleteValueNotInList: Story = {
   },
   play: async ({ canvas }) => {
     await expect(value.value).toBe('999');
-    await expect(canvas.getByTestId('combobox-input-trigger')).toHaveTextContent('999');
+    const trigger = canvas.getByTestId('combobox-input-trigger');
+    await expect(trigger).toHaveTextContent('999');
+
+    // The raw value is not a search term
+    await open(trigger);
+    await settled();
+    await expect(screen.getByTestId('combobox-input-search')).toHaveValue('');
+    await expect(search.value).toBe('');
+    await expect(screen.getAllByRole('option')).toHaveLength(3);
   },
 };
 
