@@ -30,6 +30,7 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       '@inertiajs/vue3',
+      '@tanstack/vue-table',
       'laravel-precognition-vue-inertia',
       'highlight.js/lib/common',
       'highlight.js/lib/core',
