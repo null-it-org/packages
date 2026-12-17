@@ -5,3 +5,8 @@ export { default as TextAreaInput, type TextAreaInputProps } from './TextAreaInp
 export { default as TextInput, type TextInputButtonProps, type TextInputProps } from './TextInput.vue';
 export { default as IncrementInput, type IncrementInputProps } from './IncrementInput.vue';
 export { default as SliderInput, type SliderInputProps } from './SliderInput.vue';
+export { default as CalendarInput, type CalendarInputProps } from './CalendarInput.vue';
+export { default as CalendarRangeInput, type CalendarRangeInputProps } from './CalendarRangeInput.vue';
+export { default as DateInput, type DateInputProps } from './DateInput.vue';
+export { default as DateRangeInput, type DateRangeInputProps } from './DateRangeInput.vue';
+export { default as TimeInput, type TimeInputProps } from './TimeInput.vue';

@@ -1,3 +1,4 @@
+export type { CalendarSharedProps, DateRangeValue } from './shared/CalendarSharedProps';
 export { default as FormLabel, type FormLabelProps } from './FormLabel.vue';
 export {
   formFieldIds,
@@ -8,3 +9,4 @@ export {
 } from './shared/FormFieldSharedProps';
 export { default as ValidationError, type ValidationErrorProps } from './ValidationError.vue';
 export * from './Input';
+export { dateToCalendarDate, formatDate, formatDateRange } from '../../lib/dateTime';
