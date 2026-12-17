@@ -28,7 +28,12 @@ export default defineConfig({
   },
   // Lazily imported, so Vite doesn't find it up front and would reload in the middle of a test run
   optimizeDeps: {
-    include: ['highlight.js/lib/common', 'highlight.js/lib/core'],
+    include: [
+      '@inertiajs/vue3',
+      'laravel-precognition-vue-inertia',
+      'highlight.js/lib/common',
+      'highlight.js/lib/core',
+    ],
   },
   resolve: {
     alias: {

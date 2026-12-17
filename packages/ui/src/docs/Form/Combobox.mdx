@@ -1,0 +1,58 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ComboboxInput from '../../components/Form/Input/ComboboxInput.stories';
+import * as RemoteComboboxInput from '../../components/Form/Input/RemoteComboboxInput.stories';
+import * as FormWrapper from '../../components/Form/FormWrapper.stories';
+
+<Meta title="Docs/Form/Combobox" />
+
+# Combobox form elements
+
+A combobox is a searchable replacement for a `<select>`, which can select more than one value and takes a list of objects.
+Use one whenever the user has to pick entries from a list, particularly if that list is long or variable in length.
+
+<Canvas of={ComboboxInput.Primary} meta={ComboboxInput} />
+
+## Handling objects
+
+`labelKey` is the property of an option that is shown, `valueKey` the property that identifies it:
+
+```ts
+const options = [
+  { id: 1, name: 'Option 1' },
+  { id: 2, name: 'Option 2' },
+];
+
+const labelKey = 'name';
+const valueKey = 'id';
+```
+
+The `v-model` of `ComboboxInput` holds the whole selected option, or an array of them with `multiple`.
+It can be initialised with only the `valueKey` of an option, which is replaced by the option once it is found in `options`.
+A value without a matching option stays as it is, so take into account that the `v-model` is not always an object.
+
+## Customization
+
+- `placeholder` is shown while nothing is selected.
+- The `#option` slot renders the content of an option in the list.
+- `loading` shows a skeleton with the size of the combobox instead.
+- The list is [virtualized](https://reka-ui.com/docs/components/combobox#virtualizer), so only the options in view are rendered.
+
+## Remote combobox
+
+`RemoteComboboxInput` loads its options from a paginated index endpoint at `url`.
+The search term is sent as `filter[searchKey]`, and the next page is loaded when the user scrolls towards the end of the list.
+
+<Canvas of={RemoteComboboxInput.Primary} meta={RemoteComboboxInput} />
+
+Requests can be customised with `filters`, `sorts`, `includes`, `perPage` and `headers`:
+
+```vue
+<RemoteComboboxInput url="/api/products" label-key="name" :includes="['category']" :sorts="['-created_at']" />
+```
+
+## Form fields
+
+`ComboboxFormField` and `RemoteComboboxFormField` take the same props, inside a `FormWrapper`.
+The form holds the `valueKey` of the selected option, not the option itself.
+
+<Canvas of={FormWrapper.RemoteCombobox} meta={FormWrapper} />
