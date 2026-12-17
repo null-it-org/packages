@@ -9,3 +9,6 @@ export {
 } from './shared/FormFieldSharedProps';
 export { default as ValidationError, type ValidationErrorProps } from './ValidationError.vue';
 export * from './Input';
+export { dateToCalendarDate, formatDate, formatDateRange } from '../../lib/dateTime';
+export { enumToOptions, enumToTranslatedOptions, type EnumOption } from '../../lib/enumToOptions';
+export { getOptionLabel, getOptionValue } from '../../lib/options';
