@@ -1,7 +1,11 @@
 <template>
   <Button
     :as="link?.as ?? 'button'"
-    :class="[props.class, isDisabledLink && 'pointer-events-none opacity-50']"
+    :class="[
+      'disabled:pointer-events-auto disabled:cursor-not-allowed',
+      isDisabledLink && 'cursor-not-allowed opacity-50',
+      props.class,
+    ]"
     :size="resolveSize(!!$slots.default)"
     :variant="variant"
     v-bind="elementAttrs"
