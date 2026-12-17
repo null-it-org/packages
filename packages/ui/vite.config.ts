@@ -20,8 +20,15 @@ export default defineConfig({
       cssFileName: 'style',
     },
     rolldownOptions: {
-      external: id => [...Object.keys(pkg.dependencies)].some(dep => id === dep || id.startsWith(`${dep}/`)),
+      external: id =>
+        [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)].some(
+          dep => id === dep || id.startsWith(`${dep}/`),
+        ),
     },
+  },
+  // Lazily imported, so Vite doesn't find it up front and would reload in the middle of a test run
+  optimizeDeps: {
+    include: ['highlight.js/lib/common', 'highlight.js/lib/core'],
   },
   resolve: {
     alias: {
@@ -30,6 +37,14 @@ export default defineConfig({
   },
   test: {
     projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          environment: 'node',
+          include: ['src/**/*.test.ts'],
+        },
+      },
       {
         extends: true,
         plugins: [
@@ -44,7 +59,7 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            // Wider than the `md` breakpoint. The addon can't apply story viewports with Vitest 5
+            // addon-vitest doesn't apply viewports with Vitest 5, and the default is below Tailwind's `sm` breakpoint
             viewport: { width: 1280, height: 720 },
             provider: playwright({}),
             instances: [
