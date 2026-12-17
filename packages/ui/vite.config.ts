@@ -26,6 +26,10 @@ export default defineConfig({
         ),
     },
   },
+  // Lazily imported, so Vite doesn't find it up front and would reload in the middle of a test run
+  optimizeDeps: {
+    include: ['highlight.js/lib/common', 'highlight.js/lib/core'],
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
@@ -33,6 +37,14 @@ export default defineConfig({
   },
   test: {
     projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          environment: 'node',
+          include: ['src/**/*.test.ts'],
+        },
+      },
       {
         extends: true,
         plugins: [

@@ -1,10 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import BaseButton from './BaseButton.vue';
-import { DeleteButton, SubmitButton, SyncButton } from '.';
+import {
+  AddButton,
+  CancelButton,
+  CloneButton,
+  ConnectButton,
+  DeleteButton,
+  EditButton,
+  ReloadButton,
+  SaveButton,
+  SettingsButton,
+  SubmitButton,
+  SyncButton,
+} from '.';
 import { sizes, variants } from '../ui/button';
 import { expect, fn } from 'storybook/test';
-import { nextTick, ref } from 'vue';
+import { nextTick, ref, type Component } from 'vue';
 
 const meta: Meta<typeof BaseButton> = {
   component: BaseButton,
@@ -87,6 +99,45 @@ export const Submit: Story = {
   }),
 };
 
+const preset = (
+  component: Component,
+  label: string,
+  variant: keyof typeof variants,
+  type: 'button' | 'submit' = 'button',
+): Story => ({
+  render: () => ({
+    components: { Button: component },
+    template:
+      '<div class="flex gap-1">' +
+      `  <Button id="with-text">${label}</Button>` +
+      '  <Button id="icon-only" />' +
+      `  <Button id="disabled" disabled>${label}</Button>` +
+      '</div>',
+  }),
+  play: async ({ canvasElement }) => {
+    const withText = find(canvasElement, 'with-text');
+    await expect(withText).toHaveTextContent(label);
+    await expect(withText).not.toHaveAttribute('aria-label');
+    await expect(withText).toHaveAttribute('data-variant', variant);
+    await expect(withText).toHaveAttribute('type', type);
+
+    const iconOnly = find(canvasElement, 'icon-only');
+    await expect(iconOnly).toHaveAccessibleName(label);
+    await expect(iconOnly).toHaveAttribute('data-size', 'icon');
+
+    await expect(find(canvasElement, 'disabled')).toBeDisabled();
+  },
+});
+
+export const Add: Story = preset(AddButton, 'Add', 'default');
+export const Cancel: Story = preset(CancelButton, 'Cancel', 'outline');
+export const Clone: Story = preset(CloneButton, 'Clone', 'secondary');
+export const Connect: Story = preset(ConnectButton, 'Connect', 'secondary');
+export const Edit: Story = preset(EditButton, 'Edit', 'default');
+export const Reload: Story = preset(ReloadButton, 'Reload', 'outline');
+export const Save: Story = preset(SaveButton, 'Save', 'positive');
+export const Settings: Story = preset(SettingsButton, 'Settings', 'secondary');
+
 const find = (root: HTMLElement, id: string): HTMLElement => root.querySelector<HTMLElement>(`#${id}`)!;
 
 export const LinkAttributes: Story = {
@@ -119,6 +170,7 @@ export const DisabledLink: Story = {
     const link = find(canvasElement, 'disabled');
     await expect(link).not.toHaveAttribute('href');
     await expect(link).toHaveAttribute('aria-disabled', 'true');
+    await expect(getComputedStyle(link).cursor).toBe('not-allowed');
     link.click();
     await expect(onDisabledClick).not.toHaveBeenCalled();
   },
@@ -194,5 +246,104 @@ export const PresetLabels: Story = {
   play: async ({ canvasElement }) => {
     await expect(find(canvasElement, 'icon-only')).toHaveAttribute('aria-label', 'Delete');
     await expect(find(canvasElement, 'with-text')).not.toHaveAttribute('aria-label');
+  },
+};
+
+const onPresetClick = fn();
+export const PresetOverrides: Story = {
+  render: () => ({
+    components: { DeleteButton, SubmitButton },
+    setup: () => ({ onPresetClick, onSubmit, unset: undefined }),
+    template:
+      '<form class="flex gap-1" @submit.prevent="onSubmit">' +
+      '  <SubmitButton id="not-submit" type="button" variant="outline" icon="mdi:check" @click="onPresetClick">Apply</SubmitButton>' +
+      '  <DeleteButton id="unset" :variant="unset" :icon="unset">Delete</DeleteButton>' +
+      '</form>',
+  }),
+  play: async ({ canvasElement, userEvent }) => {
+    onSubmit.mockClear();
+    onPresetClick.mockClear();
+    const button = find(canvasElement, 'not-submit');
+    await expect(button).toHaveAttribute('type', 'button');
+    await expect(button).toHaveAttribute('data-variant', 'outline');
+    await userEvent.click(button);
+    await expect(onPresetClick).toHaveBeenCalledOnce();
+    await expect(onSubmit).not.toHaveBeenCalled();
+
+    // An undefined binding keeps the preset's defaults
+    const unsetButton = find(canvasElement, 'unset');
+    await expect(unsetButton).toHaveAttribute('data-variant', 'destructive');
+    await expect(unsetButton.querySelector('.icon')).not.toBeNull();
+  },
+};
+
+export const PresetIconOverride: Story = {
+  render: () => ({
+    components: { EditButton },
+    template: `<EditButton id="custom" :icon="{ icon: 'mdi:check', 'data-custom': 'yes' }">Custom icon</EditButton>`,
+  }),
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByTestId('base-button-icon')).toHaveAttribute('data-custom', 'yes');
+  },
+};
+
+export const PresetExternalNames: Story = {
+  render: () => ({
+    components: { EditButton },
+    template:
+      '<div class="flex gap-1">' +
+      '  <span id="external-name">Edit invoice</span>' +
+      '  <EditButton id="titled" title="Edit user" />' +
+      '  <EditButton id="labelledby" aria-labelledby="external-name" />' +
+      '  <EditButton id="labelled" aria-label="Edit team" />' +
+      '</div>',
+  }),
+  play: async ({ canvasElement }) => {
+    const titled = find(canvasElement, 'titled');
+    await expect(titled).not.toHaveAttribute('aria-label');
+    await expect(titled).toHaveAccessibleName('Edit user');
+    await expect(find(canvasElement, 'labelledby')).not.toHaveAttribute('aria-label');
+    await expect(find(canvasElement, 'labelledby')).toHaveAccessibleName('Edit invoice');
+    await expect(find(canvasElement, 'labelled')).toHaveAccessibleName('Edit team');
+  },
+};
+
+export const PresetLink: Story = {
+  render: () => ({
+    components: { AddButton },
+    template: '<AddButton id="link" href="/users/create">New user</AddButton>',
+  }),
+  play: async ({ canvasElement }) => {
+    await expect(find(canvasElement, 'link')).toHaveAttribute('href', '/users/create');
+  },
+};
+
+const onKeyboardClick = fn();
+export const PresetKeyboard: Story = {
+  render: () => ({
+    components: { ReloadButton },
+    setup: () => ({ onKeyboardClick }),
+    template: '<ReloadButton id="reload" @click="onKeyboardClick" />',
+  }),
+  play: async ({ canvasElement, userEvent }) => {
+    onKeyboardClick.mockClear();
+    find(canvasElement, 'reload').focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    await expect(onKeyboardClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const Cursors: Story = {
+  render: () => ({
+    components: { SaveButton },
+    template:
+      '<div class="flex gap-1"><SaveButton id="enabled">Save</SaveButton><SaveButton id="disabled" disabled>Save</SaveButton></div>',
+  }),
+  play: async ({ canvasElement }) => {
+    await expect(getComputedStyle(find(canvasElement, 'enabled')).cursor).toBe('pointer');
+    const disabled = getComputedStyle(find(canvasElement, 'disabled'));
+    await expect(disabled.cursor).toBe('not-allowed');
+    await expect(disabled.pointerEvents).not.toBe('none');
   },
 };
