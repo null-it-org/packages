@@ -25,9 +25,12 @@
   },
   "dependencies": {
     "@iconify/vue": "^5.0.3",
+    "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.48.0",
+    "@null-it/communication": "workspace:*",
     "@tailwindcss/vite": "^4.3.3",
-    "@vueuse/core": "^14.4.0",
+    "@tanstack/vue-table": "^8.21.3",
+    "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "highlight.js": "^11.13.0",
@@ -36,11 +39,14 @@
     "tailwindcss": "^4.3.3",
     "tw-animate-css": "^1.4.0",
     "vue": "^3.5.42",
-    "vue-easy-lightbox": "^1.19.0"
+    "vue-easy-lightbox": "^1.19.0",
+    "vue-sonner": "^2.1.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.6.1",
     "@iconify/types": "^2.0.0",
+    "@inertiajs/core": "^2.3.6",
+    "@inertiajs/vue3": "^2.3.6",
     "@null-it/eslint-config": "workspace:*",
     "@null-it/prettier-config": "workspace:*",
     "@null-it/typescript-config": "workspace:*",
@@ -54,6 +60,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/tsconfig": "^0.9.1",
     "eslint": "10.9.1",
+    "laravel-precognition-vue-inertia": "^0.8.0",
     "playwright": "^1.66.0",
     "prettier": "3.9.6",
     "storybook": "^10.6.0",
@@ -72,5 +79,10 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "peerDependencies": {
+    "@inertiajs/core": "^2.0.0",
+    "@inertiajs/vue3": "^2.0.0",
+    "laravel-precognition-vue-inertia": "^0.7.3 || ^0.8.0"
   }
 }
