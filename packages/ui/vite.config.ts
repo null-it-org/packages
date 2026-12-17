@@ -28,12 +28,7 @@ export default defineConfig({
   },
   // Lazily imported, so Vite doesn't find it up front and would reload in the middle of a test run
   optimizeDeps: {
-    include: [
-      '@inertiajs/vue3',
-      '@tanstack/vue-table',
-      'highlight.js/lib/common',
-      'highlight.js/lib/core',
-    ],
+    include: ['@inertiajs/vue3', '@tanstack/vue-table', 'highlight.js/lib/common', 'highlight.js/lib/core'],
   },
   resolve: {
     alias: {
