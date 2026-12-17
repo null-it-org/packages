@@ -1,0 +1,66 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as FormWrapper from '../../components/Form/FormWrapper.stories';
+
+<Meta title="Docs/Form/Building" />
+
+# Building forms
+
+Forms are built from a `FormWrapper` filled with the `*FormField` variants of the `*Input` components.
+The `*FormField` components do not have a v-model: they read and write the value of their `name` in the data of the form.
+A dot-separated `name` binds to a nested value, like `address.city` or `lines.0.quantity`.
+
+Every field needs a key in the `initial-data` of the `FormWrapper` (for a nested name: its first segment), because only those keys are submitted.
+The wrapper renders a submit button, of which the text can be changed with `submit-label` and which can be replaced through the `#submit` slot.
+`v-model` on the wrapper is read-only and exposes the current data.
+
+```vue
+<FormWrapper url="/products" :initial-data="{ name: '', stock: 0 }" submit-label="Create product">
+  <TextFormField name="name" label="Name" required />
+  <IncrementFormField name="stock" label="Stock" :min="0" />
+</FormWrapper>
+```
+
+## Requirements
+
+The form is an [Inertia 3](https://inertiajs.com/forms) form, using the [Laravel Precognition](https://laravel.com/docs/precognition) support that is built into Inertia.
+`@inertiajs/vue3` and `@inertiajs/core` (both `^3`) are peer dependencies, so the application has to install them.
+`laravel-precognition-vue-inertia` is not needed.
+
+Precognitive validation requests are sent with `fetch`, so axios defaults and interceptors don't apply to them.
+
+## Validation
+
+Unless `disable-precognition` is set on the `FormWrapper`, a field is sent to the backend for validation whenever the user changes it.
+Errors are shown underneath the field with the same name. Errors of a regular submit end up in the same place.
+
+Any `FormRequest` endpoint can be used with precognition, as long as it uses the `HandlePrecognitiveRequests` middleware.
+The `FormRequest` can decide how much to validate with `$this->isPrecognitive()`:
+
+```php
+'password' => [
+    'required',
+    $this->isPrecognitive()
+        ? Password::min(8)
+        : Password::min(8)->uncompromised(),
+],
+```
+
+## Values
+
+Most fields put the value of their input in the form as it is. The exceptions:
+
+| Field                                          | Value in the form                                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `CalendarFormField`, `DateFormField`           | A `Date` at midnight UTC, or an array of them with `multiple`                               |
+| `CalendarRangeFormField`, `DateRangeFormField` | `{ start, end }`, both a `Date` at midnight UTC                                             |
+| `TimeFormField`                                | A `HH:MM:SS` string                                                                         |
+| `ComboboxFormField`, `RemoteComboboxFormField` | The `valueKey` of the selected option, or an array of them with `multiple`                  |
+| `SwitchFormField`                              | A boolean, or with `multiple` an array that contains `multipleValue` while the switch is on |
+| `SliderFormField`                              | An array with one number per thumb                                                          |
+
+## Try it out!
+
+The output on the right is the data that would be submitted.
+
+<Canvas of={FormWrapper.Docs} meta={FormWrapper} />
+<Controls of={FormWrapper.Docs} />

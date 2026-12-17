@@ -1,0 +1,43 @@
+import { Controls, Meta, Story } from '@storybook/addon-docs/blocks';
+
+import * as DefaultTooltipStories from './DefaultTooltip.stories';
+
+<Meta of={DefaultTooltipStories} />
+
+# Tooltip
+
+Shows additional information about an element when the user hovers over or focuses it. Escape dismisses the tooltip.
+On touch screens, tapping the trigger opens it.
+
+<Story of={DefaultTooltipStories.Primary} />
+
+## Triggers
+
+The default slot is wrapped in a `<button type="button">`, so it can be reached with the keyboard. Attributes and `class`
+are applied to that button. Give it an `aria-label` when the slot only contains an icon.
+
+If the slot already contains a focusable element (a link or a button), pass `as-child` so that element becomes the
+trigger:
+
+<Story of={DefaultTooltipStories.AsChild} />
+
+## Content
+
+Pass plain text through the `content` prop, or markup through the `content` slot. Without either, no tooltip is shown.
+
+<Story of={DefaultTooltipStories.ContentSlot} />
+
+## Click to open
+
+With `:show-on-hover="false"` the trigger toggles the tooltip on click, Enter or Space. Clicking outside closes it, unless
+`disable-click-away` is set.
+
+<Story of={DefaultTooltipStories.ClickToToggle} />
+
+## Controlling visibility
+
+Setting `show` makes the tooltip controlled. Use `v-model:show` to also follow hover, focus and dismissal.
+
+## Slots & props
+
+<Controls />

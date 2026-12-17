@@ -20,12 +20,15 @@ export default defineConfig({
       cssFileName: 'style',
     },
     rolldownOptions: {
-      external: id => [...Object.keys(pkg.dependencies)].some(dep => id === dep || id.startsWith(`${dep}/`)),
+      external: id =>
+        [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)].some(
+          dep => id === dep || id.startsWith(`${dep}/`),
+        ),
     },
   },
   // Lazily imported, so Vite doesn't find it up front and would reload in the middle of a test run
   optimizeDeps: {
-    include: ['highlight.js/lib/common', 'highlight.js/lib/core'],
+    include: ['@inertiajs/vue3', '@tanstack/vue-table', 'highlight.js/lib/common', 'highlight.js/lib/core'],
   },
   resolve: {
     alias: {
@@ -39,7 +42,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'node',
-          include: ['src/**/*.test.ts'],
+          include: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
         },
       },
       {
@@ -56,6 +59,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
+            // addon-vitest doesn't apply viewports with Vitest 5, and the default is below Tailwind's `sm` breakpoint
+            viewport: { width: 1280, height: 720 },
             provider: playwright({}),
             instances: [
               {

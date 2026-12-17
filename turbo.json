@@ -8,15 +8,17 @@
       "outputs": ["dist/**"]
     },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": ["^build", "^lint"]
     },
     "lint:check": {
-      "dependsOn": ["^lint:check"]
+      "dependsOn": ["^build", "^lint:check"]
     },
     "check-types": {
-      "dependsOn": ["^check-types"]
+      "dependsOn": ["^build", "^check-types"]
     },
-    "test": {},
+    "test": {
+      "dependsOn": ["^build"]
+    },
     "format": {
       "cache": false
     },
@@ -28,6 +30,7 @@
       "cache": false
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     }

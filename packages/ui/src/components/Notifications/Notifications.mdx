@@ -1,0 +1,32 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as Notifications from './Notifications.stories';
+
+<Meta of={Notifications} />
+
+# Notifications
+
+Notifications are displayed using [shadcn-vue's Sonner component](https://www.shadcn-vue.com/docs/components/sonner), which wraps [the vue-sonner package](https://vue-sonner.vercel.app/).
+
+Add `<Toaster />` once to the root template of your application with the desired configuration, and fire notifications from anywhere with `toast`. The required styles are part of `@null-it/ui/style.css`.
+
+```html
+<template>
+  <main>...</main>
+  <Toaster :duration="5000" rich-colors close-button />
+</template>
+
+<script setup lang="ts">
+  import { toast, Toaster } from '@null-it/ui';
+
+  const onSaved = () => toast.success('Changes saved');
+</script>
+```
+
+## Defaults
+
+Toasts stay visible for 4 seconds, have no close button and are not colour-coded. Pass `duration`, `close-button` and `rich-colors` to change this. Rich colours give specific toasts (success, error, warning, etc.) an easily identifiable colour.
+
+<Canvas of={Notifications.Primary} />
+
+<Controls exclude={['id', 'icons', 'containerAriaLabel', 'class', 'style']} />
