@@ -10,3 +10,4 @@ export { default as CalendarRangeInput, type CalendarRangeInputProps } from './C
 export { default as DateInput, type DateInputProps } from './DateInput.vue';
 export { default as DateRangeInput, type DateRangeInputProps } from './DateRangeInput.vue';
 export { default as TimeInput, type TimeInputProps } from './TimeInput.vue';
+export { default as ComboboxInput, type ComboboxInputProps, type ComboboxInputValue } from './ComboboxInput.vue';
