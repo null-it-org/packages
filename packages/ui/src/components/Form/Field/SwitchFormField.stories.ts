@@ -25,7 +25,7 @@ export const Primary: Story = {
     await userEvent.click(input);
     await expectData('active', false);
 
-    form().setData({ active: true });
+    Object.assign(form(), { active: true });
     await waitFor(() => expect(input).toBeChecked());
     form().reset();
     await waitFor(() => expect(input).not.toBeChecked());
@@ -73,7 +73,7 @@ export const Multiple: Story = {
     await userEvent.click(input);
     await expectData('roles', ['admin']);
 
-    form().setData({ roles: ['editor'] });
+    Object.assign(form(), { roles: ['editor'] });
     await waitFor(() => expect(input).toBeChecked());
     form().reset();
     await waitFor(() => expect(input).not.toBeChecked());

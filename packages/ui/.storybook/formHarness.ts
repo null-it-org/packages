@@ -1,6 +1,6 @@
 import type { FormData } from '@/components/Form/shared/FormContext';
 import FormWrapper from '@/components/Form/FormWrapper.vue';
-import type { Form } from 'laravel-precognition-vue-inertia';
+import type { InertiaPrecognitiveForm } from '@inertiajs/vue3';
 import { expect, waitFor } from 'storybook/test';
 import { useTemplateRef, watchEffect, type Component } from 'vue';
 
@@ -12,10 +12,10 @@ export type FieldArgs = {
   initialData: FormData;
 };
 
-let current: Form<FormData> | undefined;
+let current: InertiaPrecognitiveForm<FormData> | undefined;
 
 /** The form of the story that is currently rendered */
-export function form(): Form<FormData> {
+export function form(): InertiaPrecognitiveForm<FormData> {
   if (!current) {
     throw new Error('No form is rendered');
   }
@@ -27,7 +27,7 @@ export function renderField(Field: Component) {
   return (args: FieldArgs) => ({
     components: { FormWrapper, Field },
     setup() {
-      const wrapper = useTemplateRef<{ form: Form<FormData> }>('wrapper');
+      const wrapper = useTemplateRef<{ form: InertiaPrecognitiveForm<FormData> }>('wrapper');
       watchEffect(() => {
         current = wrapper.value?.form;
       });

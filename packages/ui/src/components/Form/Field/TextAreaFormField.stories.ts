@@ -26,7 +26,7 @@ export const Primary: Story = {
     await userEvent.clear(input);
     await expectData('description', '');
 
-    form().setData({ description: 'From outside' });
+    Object.assign(form(), { description: 'From outside' });
     await waitFor(() => expect(input).toHaveValue('From outside'));
     form().reset();
     await waitFor(() => expect(input).toHaveValue(''));

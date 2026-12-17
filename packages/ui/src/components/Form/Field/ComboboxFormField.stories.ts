@@ -42,7 +42,7 @@ export const Primary: Story = {
     await expectData('fruit', 1);
     await waitFor(() => expect(trigger).toHaveTextContent('Banana'));
 
-    form().setData({ fruit: 2 });
+    Object.assign(form(), { fruit: 2 });
     await waitFor(() => expect(trigger).toHaveTextContent('Cherry'));
     form().reset();
     await waitFor(() => expect(trigger).toHaveTextContent('Select an option'));

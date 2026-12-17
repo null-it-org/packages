@@ -22,8 +22,11 @@ The wrapper renders a submit button, of which the text can be changed with `subm
 
 ## Requirements
 
-The form is an [Inertia](https://inertiajs.com/forms) form with [Laravel Precognition](https://laravel.com/docs/12.x/precognition).
-`@inertiajs/vue3`, `@inertiajs/core` and `laravel-precognition-vue-inertia` are peer dependencies, so the application has to install them.
+The form is an [Inertia 3](https://inertiajs.com/forms) form, using the [Laravel Precognition](https://laravel.com/docs/precognition) support that is built into Inertia.
+`@inertiajs/vue3` and `@inertiajs/core` (both `^3`) are peer dependencies, so the application has to install them.
+`laravel-precognition-vue-inertia` is not needed.
+
+Precognitive validation requests are sent with `fetch`, so axios defaults and interceptors don't apply to them.
 
 ## Validation
 

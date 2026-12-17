@@ -27,7 +27,7 @@ export const Primary: Story = {
     await userEvent.keyboard('{ArrowUp}');
     await expectData('opens_at', '13:30:15');
 
-    form().setData({ opens_at: '06:07:08' });
+    Object.assign(form(), { opens_at: '06:07:08' });
     await waitFor(() => expect(segments(canvasElement)).toEqual(['06', '07', '08']));
     form().reset();
     await waitFor(() => expect(segments(canvasElement)).toEqual(['12', '30', '15']));
