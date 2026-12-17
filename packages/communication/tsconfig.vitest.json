@@ -1,0 +1,5 @@
+{
+  "extends": "@null-it/typescript-config/vitest.json",
+  "include": ["./src/**/__tests__/*"],
+  "exclude": []
+}
