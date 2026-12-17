@@ -26,9 +26,14 @@ export default defineConfig({
         ),
     },
   },
+  // Lazily imported, so Vite doesn't find it up front and would reload in the middle of a test run
   optimizeDeps: {
-    // Discovered late otherwise, which reloads the story tests halfway through
-    include: ['@inertiajs/vue3', 'laravel-precognition-vue-inertia'],
+    include: [
+      '@inertiajs/vue3',
+      'laravel-precognition-vue-inertia',
+      'highlight.js/lib/common',
+      'highlight.js/lib/core',
+    ],
   },
   resolve: {
     alias: {
@@ -42,7 +47,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'node',
-          include: ['src/**/*.spec.ts'],
+          include: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
         },
       },
       {

@@ -12,3 +12,6 @@ export * from './Input';
 export * from './Field';
 export { default as FormWrapper, type FormWrapperProps } from './FormWrapper.vue';
 export type { FormData, FormValue } from './shared/FormContext';
+export { dateToCalendarDate, formatDate, formatDateRange } from '../../lib/dateTime';
+export { enumToOptions, enumToTranslatedOptions, type EnumOption } from '../../lib/enumToOptions';
+export { getOptionLabel, getOptionValue } from '../../lib/options';
