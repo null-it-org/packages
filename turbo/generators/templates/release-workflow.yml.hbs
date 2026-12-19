@@ -1,0 +1,13 @@
+name: Release {{name}}
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  checks:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/php-package.yml
+    with:
+      package: {{name}}

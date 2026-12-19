@@ -19,6 +19,12 @@
     "test": {
       "dependsOn": ["^build"]
     },
+    "test:php": {},
+    "lint:php": {
+      "cache": false
+    },
+    "lint:check:php": {},
+    "check-types:php": {},
     "format": {
       "cache": false
     },

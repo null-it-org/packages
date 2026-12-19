@@ -1,0 +1,19 @@
+<?php
+
+namespace {{{ns}}}\Commands;
+
+use Illuminate\Console\Command;
+
+class {{className}}Command extends Command
+{
+    public $signature = '{{name}}';
+
+    public $description = 'My command';
+
+    public function handle(): int
+    {
+        $this->comment('All done');
+
+        return self::SUCCESS;
+    }
+}
