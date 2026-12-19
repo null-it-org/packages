@@ -17,9 +17,6 @@ class RemoteUtilsServiceProvider extends PackageServiceProvider
          */
         $package
             ->name('remote-utils')
-            ->hasConfigFile()
-            ->hasViews()
-            ->hasMigration('create_remote_utils_table')
-            ->hasCommand(RemoteUtilsCommand::class);
+            ->hasConfigFile();
     }
 }
