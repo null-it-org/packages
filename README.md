@@ -22,6 +22,16 @@ pnpm check-types
 pnpm test         # needs Playwright's Chromium: pnpm --filter @null-it/ui exec playwright install chromium
 ```
 
+## Generating packages
+
+`turbo gen php-package` scaffolds a Laravel package in `packages/<name>`, based on [spatie/package-skeleton-laravel](https://github.com/spatie/package-skeleton-laravel). The generator lives in `turbo/generators`.
+
+```sh
+pnpm exec turbo gen php-package
+```
+
+It also adds a `release-<name>.yml` workflow and a changeset. PHP packages expose `test:php`, `lint:php`, `lint:check:php` and `check-types:php` tasks (Pest, Pint and PHPStan through Composer), which CI runs per package via `.github/workflows/php-package.yml`. Run `composer install` in the new package first.
+
 ## Releasing
 
 Packages are versioned with [Changesets](https://github.com/changesets/changesets) and published to GitHub Packages.

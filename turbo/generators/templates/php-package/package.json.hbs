@@ -1,0 +1,17 @@
+{
+  "name": "@null-it/{{name}}",
+  "version": "0.0.0",
+  "private": true,
+  "description": "{{{description}}}",
+  "scripts": {
+    "test:php": "composer test",
+    "lint:php": "composer format",
+    "lint:check:php": "composer format -- --test",
+    "check-types:php": "composer analyse"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/null-it-org/packages.git",
+    "directory": "packages/{{name}}"
+  }
+}

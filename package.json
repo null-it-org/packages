@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
+    "@turbo/gen": "2.11.4",
     "prettier": "3.9.6",
     "shadcn-vue": "^2.9.0",
     "turbo": "^2.11.4"

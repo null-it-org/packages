@@ -1,0 +1,23 @@
+name: Setup PHP
+description: Install PHP and the Composer dependencies of a package
+
+inputs:
+  php-version:
+    description: PHP version to install
+    default: '8.4'
+  working-directory:
+    description: Directory of the package containing composer.json
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php-version }}
+        extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, fileinfo
+        coverage: none
+
+    - uses: ramsey/composer-install@v3
+      with:
+        working-directory: ${{ inputs.working-directory }}

@@ -51,3 +51,29 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm --dir packages/ui exec playwright install --with-deps chromium
       - run: pnpm test
+
+  detect-php:
+    name: Detect PHP packages
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.find.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: find
+        run: |
+          packages=$(for f in packages/*/composer.json; do [ -e "$f" ] && basename "$(dirname "$f")"; done | jq -R . | jq -sc .)
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+
+  php:
+    name: PHP (${{ matrix.package }})
+    needs: detect-php
+    if: needs.detect-php.outputs.packages != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.detect-php.outputs.packages) }}
+    uses: ./.github/workflows/php-package.yml
+    with:
+      package: ${{ matrix.package }}

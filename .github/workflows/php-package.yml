@@ -1,0 +1,71 @@
+name: PHP package
+
+# Checks for a single PHP package in packages/<package>. Called by the CI
+# workflow for every package with a composer.json and by its release workflow.
+on:
+  workflow_call:
+    inputs:
+      package:
+        description: Directory name of the package inside packages/
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Code style and static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/setup-php
+        with:
+          working-directory: packages/${{ inputs.package }}
+
+      - name: Check code style and run PHPStan
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: pnpm exec turbo run lint:check:php check-types:php --filter="./packages/$PACKAGE"
+
+  tests:
+    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: true
+      matrix:
+        php: ['8.5', '8.4']
+        laravel: ['13.*', '12.*']
+        stability: [prefer-lowest, prefer-stable]
+        include:
+          - laravel: 13.*
+            testbench: 11.*
+          - laravel: 12.*
+            testbench: 10.*
+    defaults:
+      run:
+        working-directory: packages/${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
+          composer update --${{ matrix.stability }} --prefer-dist --no-interaction
+
+      - name: Execute tests
+        run: vendor/bin/pest --ci

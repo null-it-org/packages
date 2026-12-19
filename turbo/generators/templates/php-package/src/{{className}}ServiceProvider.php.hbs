@@ -1,0 +1,23 @@
+<?php
+
+namespace {{{ns}}};
+
+{{{providerImports}}}
+
+class {{className}}ServiceProvider extends PackageServiceProvider
+{
+    public function configurePackage(Package $package): void
+    {
+        /*
+         * This class is a Package Service Provider
+         *
+         * More info: https://github.com/spatie/laravel-package-tools
+         */
+        $package
+            ->name('{{name}}')
+            ->hasConfigFile()
+            ->hasViews()
+            ->hasMigration('create_{{tableName}}_table')
+            ->hasCommand({{className}}Command::class);
+    }
+}
