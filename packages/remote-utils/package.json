@@ -1,0 +1,17 @@
+{
+  "name": "@null-it/remote-utils",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A package containing connectivity utilities for external servers",
+  "scripts": {
+    "test:php": "composer test",
+    "lint:php": "composer format",
+    "lint:check:php": "composer format -- --test",
+    "check-types:php": "composer analyse"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/null-it-org/packages.git",
+    "directory": "packages/remote-utils"
+  }
+}
