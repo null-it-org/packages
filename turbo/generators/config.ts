@@ -141,7 +141,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
           `Created packages/${name}. Next steps:`,
           `  pnpm install`,
           `  (cd packages/${name} && composer install)`,
-          `  pnpm turbo run test:php lint:check:php check-types:php --filter=@null-it/${name}`,
+          `  pnpm turbo run test:php lint:check:php check-types:php --filter=@null-it-org/${name}`,
         ].join('\n');
       },
     ],

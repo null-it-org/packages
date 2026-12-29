@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts" generic="T extends Record<string, unknown>">
-import { type QueryBuilderResponse, useGetRequest } from '@null-it/communication';
+import { type QueryBuilderResponse, useGetRequest } from '@null-it-org/communication';
 import { useDebounceFn } from '@vueuse/core';
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from 'vue';
 import { getOptionValue } from '../../../lib/options';

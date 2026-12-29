@@ -1,5 +1,5 @@
 {
-  "name": "@null-it/typescript-config",
+  "name": "@null-it-org/typescript-config",
   "version": "0.1.0",
   "files": [
     "*.json"

@@ -1,5 +1,5 @@
 {
-  "name": "@null-it/prettier-config",
+  "name": "@null-it-org/prettier-config",
   "version": "0.1.0",
   "type": "module",
   "exports": {

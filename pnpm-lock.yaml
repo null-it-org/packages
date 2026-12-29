@@ -33,13 +33,13 @@ importers:
         specifier: ^3.5.42
         version: 3.5.43(typescript@6.0.3)
     devDependencies:
-      '@null-it/eslint-config':
+      '@null-it-org/eslint-config':
         specifier: workspace:*
         version: link:../config-eslint
-      '@null-it/prettier-config':
+      '@null-it-org/prettier-config':
         specifier: workspace:*
         version: link:../config-prettier
-      '@null-it/typescript-config':
+      '@null-it-org/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
       '@types/jsdom':
@@ -124,7 +124,7 @@ importers:
       '@lucide/vue':
         specifier: ^1.48.0
         version: 1.48.0(vue@3.5.43(typescript@6.0.3))
-      '@null-it/communication':
+      '@null-it-org/communication':
         specifier: workspace:*
         version: link:../communication
       '@tailwindcss/vite':
@@ -179,13 +179,13 @@ importers:
       '@inertiajs/vue3':
         specifier: ^3.11.0
         version: 3.11.0(axios@1.22.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(vue@3.5.43(typescript@6.0.3))
-      '@null-it/eslint-config':
+      '@null-it-org/eslint-config':
         specifier: workspace:*
         version: link:../config-eslint
-      '@null-it/prettier-config':
+      '@null-it-org/prettier-config':
         specifier: workspace:*
         version: link:../config-prettier
-      '@null-it/typescript-config':
+      '@null-it-org/typescript-config':
         specifier: workspace:*
         version: link:../config-typescript
       '@storybook/addon-a11y':

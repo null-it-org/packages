@@ -1,4 +1,4 @@
-# @null-it/eslint-config
+# @null-it-org/eslint-config
 
 ## 0.1.0
 

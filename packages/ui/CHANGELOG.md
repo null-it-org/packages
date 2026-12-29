@@ -1,4 +1,4 @@
-# @null-it/ui
+# @null-it-org/ui
 
 ## 0.1.0
 
@@ -18,7 +18,7 @@
 - 7034d2c: Add the `IncrementInput` and `SliderInput` form inputs.
 - 2bca0c1: Add the `PageHeader` and `BreadCrumbs` components, and the `maxBreadCrumbs` UI config option.
 - 27d78af: Add the `Panel` and `PriceDisplay` components, and the `Currency` enum with the `formatPrice` helper.
-- f3555d6: Add `RemoteComboboxInput`, a combobox that loads, searches and paginates its options from an API using `@null-it/communication`.
+- f3555d6: Add `RemoteComboboxInput`, a combobox that loads, searches and paginates its options from an API using `@null-it-org/communication`.
 - 4f91abe: Add `DefaultSidebar`, a collapsible application sidebar with rights-filtered navigation, nested items, a user menu and a mobile drawer.
 - 34f68b0: Add the Add, Cancel, Clone, Connect, Edit, Reload, Save and Settings button presets, let callers override a preset's icon, variant and type, and show a not-allowed cursor on disabled buttons.
 - 9623c73: Add the TextInput and TextAreaInput form components.
@@ -28,4 +28,4 @@
 ### Patch Changes
 
 - Updated dependencies [2822a2d]
-  - @null-it/communication@0.1.0
+  - @null-it-org/communication@0.1.0

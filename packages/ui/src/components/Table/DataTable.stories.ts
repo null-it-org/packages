@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { CommunicationError } from '@null-it/communication';
+import { CommunicationError } from '@null-it-org/communication';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 import { ref } from 'vue';
 import DataTable from './DataTable.vue';

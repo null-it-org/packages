@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { CommunicationError } from '@null-it/communication';
+import { CommunicationError } from '@null-it-org/communication';
 import RemoteComboboxInput from './RemoteComboboxInput.vue';
 import type { ComboboxInputValue } from './ComboboxInput.vue';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';

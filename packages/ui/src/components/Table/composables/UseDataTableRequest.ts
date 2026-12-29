@@ -1,4 +1,4 @@
-import { type QueryBuilderResponse, useGetRequest } from '@null-it/communication';
+import { type QueryBuilderResponse, useGetRequest } from '@null-it-org/communication';
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from 'vue';
 import type { DataTableRow } from '../types';
 

@@ -1,4 +1,4 @@
-# @null-it/prettier-config
+# @null-it-org/prettier-config
 
 ## 0.1.0
 

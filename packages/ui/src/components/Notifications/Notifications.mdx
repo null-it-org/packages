@@ -8,7 +8,7 @@ import * as Notifications from './Notifications.stories';
 
 Notifications are displayed using [shadcn-vue's Sonner component](https://www.shadcn-vue.com/docs/components/sonner), which wraps [the vue-sonner package](https://vue-sonner.vercel.app/).
 
-Add `<Toaster />` once to the root template of your application with the desired configuration, and fire notifications from anywhere with `toast`. The required styles are part of `@null-it/ui/style.css`.
+Add `<Toaster />` once to the root template of your application with the desired configuration, and fire notifications from anywhere with `toast`. The required styles are part of `@null-it-org/ui/style.css`.
 
 ```html
 <template>
@@ -17,7 +17,7 @@ Add `<Toaster />` once to the root template of your application with the desired
 </template>
 
 <script setup lang="ts">
-  import { toast, Toaster } from '@null-it/ui';
+  import { toast, Toaster } from '@null-it-org/ui';
 
   const onSaved = () => toast.success('Changes saved');
 </script>

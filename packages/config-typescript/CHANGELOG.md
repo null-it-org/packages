@@ -1,4 +1,4 @@
-# @null-it/typescript-config
+# @null-it-org/typescript-config
 
 ## 0.1.0
 

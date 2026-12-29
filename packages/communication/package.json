@@ -1,5 +1,5 @@
 {
-  "name": "@null-it/communication",
+  "name": "@null-it-org/communication",
   "version": "0.1.0",
   "type": "module",
   "files": [
@@ -28,9 +28,9 @@
     "vue": "^3.5.42"
   },
   "devDependencies": {
-    "@null-it/eslint-config": "workspace:*",
-    "@null-it/prettier-config": "workspace:*",
-    "@null-it/typescript-config": "workspace:*",
+    "@null-it-org/eslint-config": "workspace:*",
+    "@null-it-org/prettier-config": "workspace:*",
+    "@null-it-org/typescript-config": "workspace:*",
     "@types/jsdom": "^21.1.7",
     "@types/node": "^24.13.3",
     "@vue/tsconfig": "^0.9.1",

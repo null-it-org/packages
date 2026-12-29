@@ -1,5 +1,5 @@
 {
-  "name": "@null-it/ui",
+  "name": "@null-it-org/ui",
   "version": "0.1.0",
   "type": "module",
   "files": [
@@ -27,7 +27,7 @@
     "@iconify/vue": "^5.0.3",
     "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.48.0",
-    "@null-it/communication": "workspace:*",
+    "@null-it-org/communication": "workspace:*",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/vue-table": "^8.21.3",
     "@vueuse/core": "^15.1.0",
@@ -47,9 +47,9 @@
     "@iconify/types": "^2.0.0",
     "@inertiajs/core": "^3.11.0",
     "@inertiajs/vue3": "^3.11.0",
-    "@null-it/eslint-config": "workspace:*",
-    "@null-it/prettier-config": "workspace:*",
-    "@null-it/typescript-config": "workspace:*",
+    "@null-it-org/eslint-config": "workspace:*",
+    "@null-it-org/prettier-config": "workspace:*",
+    "@null-it-org/typescript-config": "workspace:*",
     "@storybook/addon-a11y": "^10.6.0",
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/addon-vitest": "^10.6.0",
