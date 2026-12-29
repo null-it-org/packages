@@ -3,6 +3,7 @@ name: Release typescript-config
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 jobs:
   publish:
